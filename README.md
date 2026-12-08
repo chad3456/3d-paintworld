@@ -8,6 +8,7 @@ is the website: the collection is its home page, and two painted pages live besi
 | `/` | Thinkers in Wood, the kokeshi collection |
 | `/ramayana/` | Ramayana, retold: a scroll-driven story in five painted scenes |
 | `/portfolio/` | A brand designer's portfolio template, in the same painted style |
+| `/homeward/` | Homeward: a peer-to-peer siren for missing children and older people, on a 3D map |
 
 `kokeshi/` is a collection of sixteen kokeshi, the turned wooden dolls of northern Japan, of philosophers,
 scientists and artists: Socrates, Confucius, Laozi, Marcus Aurelius, Rumi, Leonardo, Shakespeare, Descartes, Kant,
@@ -31,6 +32,43 @@ npm run kokeshi:export
 
 The exporter loads each GLB back and measures it before writing the next. The collection keeps to historical figures:
 the likenesses are interpretations of how each has long been portrayed.
+
+## Homeward: a siren for missing neighbours
+
+`homeward/` is a phone web app for finding a missing child or older person fast, with the people already nearby.
+Whoever is looking for someone sounds a siren: every phone with Homeward open within the radius they choose (0.5 to
+10 km) wails and shows the person's photo, clothing, needs, distance and direction. Neighbours can then:
+
+- **search together** on a shared grid laid over the map, taking blocks and marking them clear so nobody doubles up;
+- **report a sighting** with place, time, how sure they are, which way the person was going and an optional photo;
+- **message** everyone searching;
+- **report a fake alert** (three reports silence it).
+
+The family marks the person found (everyone gets the good news, and the photo and details are deleted from every
+phone), renews the alert, or withdraws it. A **practice drill** plays the whole thing with illustrated, pretend people
+and sends nothing.
+
+![The map, a siren, the search grid](shots/homeward/search.jpg)
+
+**No server.** Phones find each other through public Nostr relays ([Trystero](https://github.com/dmotz/trystero)) and
+then talk directly over WebRTC. Each phone joins the rooms for the ~20 km map squares around it, and every record is
+passed on from phone to phone (up to three hops), so it also reaches people who connect later. Every record is signed
+with the phone's own key (ECDSA P-256), so only the person who raised an alert can close it. Your position is shared
+roughly (about 500 m) so neighbours can be counted, and exactly only while you are searching.
+
+**The map** is OpenStreetMap through [OpenFreeMap](https://openfreemap.org) (no key needed), drawn by MapLibre GL in a
+bright game-map palette with 3D buildings and a sky that turns to night after 7 pm. The figures, beacons and rings are
+three.js inside the same WebGL scene.
+
+```bash
+npm run homeward:dev
+```
+
+That serves it on port 5413. Add `?as=2` to a second tab to play a second neighbour on the same computer, and
+`?at=51.508,-0.128` to place yourself without GPS. It is built into `/homeward/` by `npm run build`.
+
+**Limits.** A browser can only sound the siren while Homeward is open or in the background; a closed web app cannot be
+woken without a push server. It never replaces calling the emergency services, and the app says so at every step.
 
 ## Build and deploy
 

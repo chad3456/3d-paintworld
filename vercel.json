@@ -4,62 +4,15 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "headers": [
-    {
-      "source": "/models/(.*)\\.usdz",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "model/vnd.usdz+zip"
-        }
-      ]
-    },
-    {
-      "source": "/models/(.*)\\.glb",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "model/gltf-binary"
-        }
-      ]
-    },
-    {
-      "source": "/models/(.*)\\.stl",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "model/stl"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    }
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Service-Worker-Allowed", "value": "/" }] },
+    { "source": "/manifest.webmanifest", "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] }
   ],
   "redirects": [
-    {
-      "source": "/kokeshi",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/kokeshi/:path*",
-      "destination": "/:path*",
-      "permanent": true
-    }
+    { "source": "/homeward", "destination": "/", "permanent": true },
+    { "source": "/homeward/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/kokeshi/:path*", "destination": "/", "permanent": false },
+    { "source": "/ramayana/:path*", "destination": "/", "permanent": false },
+    { "source": "/portfolio/:path*", "destination": "/", "permanent": false }
   ]
 }

@@ -762,21 +762,26 @@ function openCreate() {
 }
 
 function holdToSend(el, fire) {
-  let t0 = 0, raf = 0;
+  // Hold for 1.3 s to send, so a pocket tap can't sound a siren. Checked on every frame and again on release,
+  // so a slow phone that drops frames still sends when the hold was long enough.
+  const HOLD = 1300;
+  let t0 = 0, raf = 0, done = false;
   const fill = $('.hold-fill', el);
+  const finish = () => { if (done) return; done = true; reset(); fire(); };
   const tick = () => {
-    const k = Math.min(1, (performance.now() - t0) / 1300);
+    const k = Math.min(1, (performance.now() - t0) / HOLD);
     fill.style.transform = `scaleX(${k})`;
-    if (k >= 1) { stop(); fire(); return; }
+    if (k >= 1) { finish(); return; }
     raf = requestAnimationFrame(tick);
   };
-  const start = (e) => { e.preventDefault(); unlockAudio(); t0 = performance.now(); el.classList.add('holding'); raf = requestAnimationFrame(tick); };
-  const stop = () => { cancelAnimationFrame(raf); el.classList.remove('holding'); fill.style.transform = 'scaleX(0)'; };
+  const reset = () => { cancelAnimationFrame(raf); raf = 0; t0 = 0; el.classList.remove('holding'); fill.style.transform = 'scaleX(0)'; };
+  const start = (e) => { e.preventDefault(); if (t0) return; done = false; try { if (e.pointerId != null) el.setPointerCapture(e.pointerId); } catch {} unlockAudio(); t0 = performance.now(); el.classList.add('holding'); raf = requestAnimationFrame(tick); };
+  const release = () => { if (!t0) return; if (performance.now() - t0 >= HOLD) finish(); else reset(); };
   el.addEventListener('pointerdown', start);
-  el.addEventListener('pointerup', stop);
-  el.addEventListener('pointerleave', stop);
+  el.addEventListener('pointerup', release);
+  el.addEventListener('pointercancel', reset);
   el.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) start(e); });
-  el.addEventListener('keyup', stop);
+  el.addEventListener('keyup', release);
 }
 
 async function raise(f) {

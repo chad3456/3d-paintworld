@@ -2,17 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true,
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Service-Worker-Allowed", "value": "/" }] },
-    { "source": "/manifest.webmanifest", "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] }
+    { "source": "/map/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
   ],
   "redirects": [
-    { "source": "/homeward", "destination": "/", "permanent": true },
-    { "source": "/homeward/:path*", "destination": "/:path*", "permanent": true },
-    { "source": "/kokeshi/:path*", "destination": "/", "permanent": false },
-    { "source": "/ramayana/:path*", "destination": "/", "permanent": false },
-    { "source": "/portfolio/:path*", "destination": "/", "permanent": false }
+    { "source": "/:old(homeward|kokeshi|ramayana|portfolio)/:path*", "destination": "/", "permanent": false }
   ]
 }

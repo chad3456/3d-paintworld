@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>United Hexes — a Civ-style map of the real US</title>
+  <meta name="description" content="A 31,310-hex strategy-game map of the United States built from public data: terrain, climate, land cover, cities, minerals, energy and parks." />
+  <meta name="theme-color" content="#0d1b2a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+
+  <header id="top">
+    <div class="brand"><span class="crest">✦</span><span>United Hexes</span></div>
+    <div id="stats"></div>
+    <div class="search"><input id="q" placeholder="Find a city, state, park or peak…" autocomplete="off" /><ul id="results"></ul></div>
+  </header>
+
+  <nav id="lenses" aria-label="Map lenses">
+    <button data-lens="terrain" class="on" title="Terrain">🗺️<span>Terrain</span></button>
+    <button data-lens="political" title="States">🏛️<span>States</span></button>
+    <button data-lens="people" title="Population density">👥<span>People</span></button>
+    <button data-lens="rain" title="Rainfall">🌧️<span>Rain</span></button>
+    <button data-lens="temp" title="Temperature">🌡️<span>Heat</span></button>
+    <button data-lens="elev" title="Elevation">⛰️<span>Height</span></button>
+    <button data-lens="cover" title="Land cover">🌲<span>Cover</span></button>
+  </nav>
+
+  <div id="toggles">
+    <label><input type="checkbox" data-t="icons" checked /> Resources</label>
+    <label><input type="checkbox" data-t="grid" checked /> Grid</label>
+    <label><input type="checkbox" data-t="yields" /> Yields</label>
+    <label><input type="checkbox" data-t="borders" checked /> Borders</label>
+  </div>
+
+  <div id="legend"></div>
+
+  <aside id="panel" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <div id="panel-body"></div>
+  </aside>
+
+  <div id="tip" hidden></div>
+
+  <div id="mini"><canvas id="minimap" width="240" height="160"></canvas></div>
+
+  <button id="about-btn" title="Data sources">ℹ️ Sources</button>
+  <div id="about" hidden>
+    <div class="card">
+      <button class="close" aria-label="Close">×</button>
+      <h2>Built from public data</h2>
+      <p>Every hex (14 km across, 31,310 of them) was computed from real datasets, downloaded and parsed into one map file. No hex was placed by hand.</p>
+      <table id="sources"></table>
+      <p class="fine">Game rules (yields, city sizes, resource thresholds) are invented. City size = √(population ÷ 10,000). Map projection: Albers equal-area conic.</p>
+    </div>
+  </div>
+
+  <div id="loading">
+    <div class="card">
+      <div class="crest big">✦</div>
+      <h1>United Hexes</h1>
+      <p id="load-msg">Loading map data…</p>
+      <div class="bar"><i id="load-bar"></i></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -21,6 +21,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #top { position: fixed; top: 0; left: 0; right: 0; height: 48px; display: flex; align-items: center; gap: 16px; padding: 0 12px; background: linear-gradient(#152a40, #0d1b2a); border-bottom: 2px solid var(--gold); z-index: 10; }
 .brand { display: flex; align-items: center; gap: 8px; font: 700 18px Cinzel, serif; color: var(--gold2); letter-spacing: 0.04em; white-space: nowrap; }
 .crest { color: var(--gold); }
+/* region switcher */
+.regions { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(224, 180, 90, 0.4); }
+.regions a { padding: 4px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 13px; white-space: nowrap; }
+.regions a.on { background: linear-gradient(#3a2d12, #1d1608); color: var(--gold2); }
 #stats { display: flex; gap: 14px; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-weight: 600; }
 #stats span { display: inline-flex; gap: 5px; align-items: center; }
 #stats b { font-weight: 700; }
@@ -93,7 +97,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* minimap */
 #mini { position: fixed; right: 12px; bottom: 12px; padding: 4px; border-radius: 8px; background: var(--panel); border: 1px solid var(--gold); z-index: 5; }
-#minimap { display: block; width: 240px; height: 160px; cursor: crosshair; border-radius: 4px; }
+#minimap { display: block; width: 240px; cursor: crosshair; border-radius: 4px; }
 #about-btn { position: fixed; right: 264px; bottom: 12px; z-index: 5; padding: 7px 12px; border-radius: 8px; background: var(--panel); border: 1px solid rgba(224, 180, 90, 0.5); font-size: 12px; }
 #about { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 30; display: flex; align-items: center; justify-content: center; padding: 16px; }
 #about[hidden] { display: none; }

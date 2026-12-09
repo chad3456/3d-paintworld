@@ -414,7 +414,7 @@ export function applyLens(m, groups, lens) {
     if (cache.has(i)) return cache.get(i);
     let out;
     if (lens === 'political') out = m.owner[i] ? c.set(STATE_COLORS[m.states[m.owner[i]].color % STATE_COLORS.length]).lerp(new THREE.Color('#ffffff'), 0.25) : c.set('#555');
-    else if (lens === 'rain') out = ramp(['#8c510a', '#d8b365', '#f6e8c3', '#c7eae5', '#5ab4ac', '#01665e', '#003c30'], m.ppt[i] / 2400);
+    else if (lens === 'rain') out = ramp(['#8c510a', '#d8b365', '#f6e8c3', '#c7eae5', '#5ab4ac', '#01665e', '#003c30'], m.ppt[i] / (m.meta.text?.rainMax || 2400));
     else if (lens === 'temp') out = ramp(['#313695', '#4575b4', '#74add1', '#abd9e9', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026'], (m.tmean[i] / 10 + 4) / 30);
     else if (lens === 'elev') out = ramp(['#1a9850', '#91cf60', '#d9ef8b', '#fee08b', '#fc8d59', '#b35806', '#7f3b08', '#ffffff'], Math.max(0, m.elev[i]) / 4000);
     else if (lens === 'people') {

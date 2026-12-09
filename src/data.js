@@ -41,6 +41,21 @@ export const RES = {
   phosphate: { name: 'Phosphate', kind: 'Bonus', icon: '🧪', food: 1, prod: 1, gold: 0, color: '#bde0fe' },
   potash: { name: 'Potash', kind: 'Bonus', icon: '🧪', food: 1, prod: 1, gold: 0, color: '#ffafcc' },
   salt: { name: 'Salt', kind: 'Luxury', icon: '🧂', food: 1, prod: 0, gold: 2, color: '#ffffff' },
+  // India.
+  rice: { name: 'Rice', kind: 'Bonus', icon: '🍚', food: 2, prod: 0, gold: 0, color: '#f1faee' },
+  sugarcane: { name: 'Sugarcane', kind: 'Bonus', icon: '🎋', food: 1, prod: 0, gold: 1, color: '#90be6d' },
+  jute: { name: 'Jute', kind: 'Luxury', icon: '🧵', food: 0, prod: 1, gold: 2, color: '#ddb892' },
+  tea: { name: 'Tea', kind: 'Luxury', icon: '🍵', food: 0, prod: 0, gold: 3, color: '#588157' },
+  coffee: { name: 'Coffee', kind: 'Luxury', icon: '☕', food: 0, prod: 0, gold: 3, color: '#7f5539' },
+  spices: { name: 'Spices', kind: 'Luxury', icon: '🌶️', food: 1, prod: 0, gold: 3, color: '#d62828' },
+  rubber: { name: 'Rubber', kind: 'Strategic', icon: '🌳', food: 0, prod: 2, gold: 1, color: '#386641' },
+  manganese: { name: 'Manganese', kind: 'Strategic', icon: '🔷', food: 0, prod: 2, gold: 0, color: '#5e60ce' },
+  bauxite: { name: 'Bauxite', kind: 'Strategic', icon: '🧱', food: 0, prod: 2, gold: 1, color: '#bc4749' },
+  chromite: { name: 'Chromite', kind: 'Strategic', icon: '💠', food: 0, prod: 2, gold: 0, color: '#4cc9f0' },
+  graphite: { name: 'Graphite', kind: 'Strategic', icon: '✏️', food: 0, prod: 2, gold: 0, color: '#495057' },
+  titanium: { name: 'Mineral sands', kind: 'Strategic', icon: '🛡️', food: 0, prod: 2, gold: 0, color: '#adb5bd' },
+  diamonds: { name: 'Diamonds', kind: 'Luxury', icon: '💎', food: 0, prod: 0, gold: 5, color: '#e0fbfc' },
+  marble: { name: 'Marble', kind: 'Luxury', icon: '🏛️', food: 0, prod: 1, gold: 2, color: '#f8f9fa' },
 };
 export const IMPROVEMENT = {
   nuclear: { name: 'Nuclear plant', icon: '⚛️', prod: 4 },

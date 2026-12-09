@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>United Hexes — a Civ-style map of the real US</title>
-  <meta name="description" content="A 31,310-hex strategy-game map of the United States built from public data: terrain, climate, land cover, cities, minerals, energy and parks." />
+  <title>United Hexes — Civ-style maps of India and the US</title>
+  <meta name="description" content="Strategy-game hex maps of India and the United States built from public data: terrain, climate, land cover, cities, minerals, energy and parks." />
   <meta name="theme-color" content="#0d1b2a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" />
@@ -16,6 +16,7 @@
 
   <header id="top">
     <div class="brand"><span class="crest">✦</span><span>United Hexes</span></div>
+    <nav class="regions" aria-label="Map"><a href="?map=india" data-region="india">🇮🇳 India</a><a href="?map=us" data-region="us">🇺🇸 USA</a></nav>
     <div id="stats"></div>
     <div class="search"><input id="q" placeholder="Find a city, state, park or peak…" autocomplete="off" /><ul id="results"></ul></div>
   </header>
@@ -53,9 +54,10 @@
     <div class="card">
       <button class="close" aria-label="Close">×</button>
       <h2>Built from public data</h2>
-      <p>Every hex (14 km across, 31,310 of them) was computed from real datasets, downloaded and parsed into one map file. No hex was placed by hand.</p>
+      <p id="about-lead">Every hex was computed from real datasets, downloaded and parsed into one map file. No hex was placed by hand.</p>
       <table id="sources"></table>
       <p class="fine">Game rules (yields, city sizes, resource thresholds) are invented. City size = √(population ÷ 10,000). Map projection: Albers equal-area conic.</p>
+      <p class="fine" id="about-borders"></p>
     </div>
   </div>
 

@@ -1,6 +1,45 @@
 # United Hexes
 
-A strategy-game map of the United States, in 3D, built entirely from public data. The lower 48 states plus nearby Canada and Mexico are cut into 31,310 hexes, each 14 km across. Every hex's terrain, forest, hills, rivers, city, resource and power plant comes from a real dataset, not from a person placing it by hand.
+Strategy-game maps of **India** and the **United States**, in 3D, built entirely from public data. Switch between them in the top bar (`?map=india`, the default, or `?map=us`).
+
+## India
+
+India and its borderlands are cut into 36,120 hexes, each 19 km across; 10,939 of them are Indian. Borders are shown as officially depicted by India.
+
+- **Terrain:**
+  - rainfall and temperature from WorldClim 2.1, giving the Thar desert, the dry Deccan plains and the wet Ghats and Northeast
+  - Himalayan mountains, glaciers and Ladakh tundra from elevation data
+- **Population:** NASA SEDAC GPWv4 2020 density is summed over every hex, district and state. It gives 1.39 billion.
+- **Cities:**
+  - every town of 100,000 or more, plus every state and union-territory capital
+  - big cities use Natural Earth's urban-agglomeration figures; smaller towns use GeoNames, mostly from the 2011 Census
+- **Resources:**
+  - USGS deposits: manganese, bauxite, chromite, iron, copper and more
+  - GeoNames tea and rubber estates and oil fields
+  - coalfields where big pithead power stations cluster in the coal belt
+  - crops from satellite cropland plus climate: rice, wheat, cotton, jute, sugarcane, and coffee and spices in the Western Ghats
+- **Improvements:** WRI power plants: nuclear, hydro, solar, wind, coal and gas.
+- **Wonders:** national parks and 7,000-metre peaks (K2, Kanchenjunga, Nanda Devi and others).
+
+| What | Source |
+| --- | --- |
+| Elevation | AWS Terrain Tiles, zoom 7 |
+| Land cover | NASA GIBS, MODIS IGBP land cover (2023) |
+| Rainfall and temperature | WorldClim 2.1 bioclimatic normals, 1970–2000 |
+| Population density | NASA SEDAC GPWv4 2020, via NASA GIBS |
+| States, union territories, districts | datta07/INDIAN-SHAPEFILES (official boundaries); Natural Earth India point of view for neighbours |
+| Cities, estates, parks, peaks | Natural Earth populated places; GeoNames (CC BY 4.0) |
+| Power plants | WRI Global Power Plant Database v1.3 |
+| Minerals | USGS Mineral Resources Data System |
+
+```bash
+npm run data:fetch:india
+npm run data:build:india
+```
+
+## United States
+
+The US map is built entirely from public data. The lower 48 states plus nearby Canada and Mexico are cut into 31,310 hexes, each 24 km across. Every hex's terrain, forest, hills, rivers, city, resource and power plant comes from a real dataset, not from a person placing it by hand.
 
 - **Terrain** comes from elevation, rainfall and temperature: desert where it rains under 280 mm a year, plains under 620 mm, tundra below 1.5 °C, mountains where the relief inside a hex passes 900 m.
 - **Features** come from MODIS land cover: forest, subtropical forest, marsh, floodplains and glaciers.

@@ -36,9 +36,18 @@ const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r,
 let m, W;
 let lens = 'terrain';
 const show = { icons: true, grid: true, yields: false, borders: true };
+// Two maps, same game: India (default) and the lower 48 US states.
+const REGIONS = { india: { url: './map/india.json', name: 'India', flag: '🇮🇳' }, us: { url: './map/map.json', name: 'USA', flag: '🇺🇸' } };
+const REGION = REGIONS[new URLSearchParams(location.search).get('map')] ? new URLSearchParams(location.search).get('map') : 'india';
+// Wording that differs between the maps; the India file carries its own in meta.text.
+const US_TEXT = { subdivision: 'County', subdivisions: 'counties', states: '49 territories (48 + DC)', climate: 'PRISM 1991–2020', people: 'County population density (Census 2024)', popYear: '2024', cityPop: '2024 estimate', citySource: 'US Census Bureau, Vintage 2024 city and town population estimates', foreignSource: 'Natural Earth populated places', rainMax: 2400 };
+let TX = US_TEXT;
+document.querySelectorAll('[data-region]').forEach((a) => a.classList.toggle('on', a.dataset.region === REGION));
+document.title = `United Hexes · ${REGIONS[REGION].name} — a Civ-style map built from real data`;
 
 async function start() {
-  m = await loadMap('./map/map.json', (f) => setProgress(f * 0.6, 'Loading map data…'));
+  m = await loadMap(REGIONS[REGION].url, (f) => setProgress(f * 0.6, `Loading ${REGIONS[REGION].name} map data…`));
+  TX = { ...US_TEXT, ...(m.meta.text || {}) };
   setProgress(0.65, 'Raising mountains and planting forests…');
   await frame();
   W = buildWorld(m, scene);
@@ -50,6 +59,7 @@ async function start() {
   const hash = decodeURIComponent(location.hash.slice(1));
   const c0 = hash && m.cities.find((c) => c.name.toLowerCase() === hash.toLowerCase());
   if (c0) jump(c0.cell, 420, true);
+  else if (m.meta.camera) { controls.target.set(...m.meta.camera.target); camera.position.set(...m.meta.camera.position); }
   else { controls.target.set(-60, 0, -120); camera.position.set(-60, 3900, 1900); }
   controls.update();
   setProgress(1, 'Ready');
@@ -205,7 +215,7 @@ const terrainName = (i) => {
   return parts.join(' · ');
 };
 const where = (i) => {
-  if (m.owner[i]) { const co = m.counties[m.county[i]]; return `${co && co[0] ? `${co[0]} County, ` : ''}${m.states[m.owner[i]].name}`; }
+  if (m.owner[i]) { const co = m.counties[m.county[i]]; return `${co && co[0] ? `${co[0]} ${TX.subdivision === 'County' ? 'County' : 'district'}, ` : ''}${m.states[m.owner[i]].name}`; }
   const f = m.foreign[i] ? m.foreign[m.foreign[i]] : null;
   return f ? `${f[0]}, ${f[1]}` : m.isWater(i) ? 'International waters' : '';
 };
@@ -286,10 +296,10 @@ function tileHtml(i) {
   </dl>`;
   if (m.owner[i]) {
     const co = m.counties[m.county[i]];
-    if (co && co[0]) h += `<h3>County</h3><dl><dt>${esc(co[0])}</dt><dd>${fmt(co[2])} people</dd></dl>`;
+    if (co && co[0]) h += `<h3>${TX.subdivision}</h3><dl><dt>${esc(co[0])}</dt><dd>${fmt(co[2])} people</dd></dl>`;
   }
   if (near !== undefined) h += `<p class="sub">Near <span class="link" data-cell="${m.cities[near].cell}">${esc(m.cities[near].name)}</span></p>`;
-  h += '<p class="src">Terrain from elevation, PRISM climate and MODIS land cover. Yields are game rules.</p>';
+  h += `<p class="src">Terrain from elevation, ${TX.climate} climate and MODIS land cover. Yields are game rules.</p>`;
   return h;
 }
 
@@ -311,7 +321,7 @@ function cityHtml(k) {
   const others = m.cities.filter((o, j) => j !== k && !o.foreign && o.state === c.state).sort((a, b) => b.pop - a.pop).slice(0, 5);
   let h = `<div class="head"><span class="bigsize">${size}</span><div><h2>${c.capital ? '★ ' : ''}${esc(c.name)}</h2><div class="sub">${c.capital === 2 ? 'National capital' : c.capital ? 'State capital, ' : ''}${esc(c.capital === 2 ? '' : st ? st.name : c.state)}</div></div></div>`;
   h += `<h3>Population</h3><dl>
-    <dt>${c.foreign ? 'Population' : '2024 estimate'}</dt><dd>${fmt(c.pop)}</dd>
+    <dt>${c.foreign ? 'Population' : TX.cityPop}</dt><dd>${fmt(c.pop)}</dd>
     ${change !== null ? `<dt>Change since 2020</dt><dd style="color:${change >= 0 ? 'var(--food)' : '#ff7b7b'}">${change >= 0 ? '+' : ''}${change.toFixed(1)}%</dd>` : ''}
     ${c.metro && c.metro !== c.pop ? `<dt>With places in this hex</dt><dd>${fmt(c.metro)}</dd>` : ''}
     <dt>City size</dt><dd>${size} (√ pop ÷ 10k)</dd>
@@ -322,39 +332,45 @@ function cityHtml(k) {
   if (imps) h += `<p class="sub">${imps} power plants, refineries or mills nearby.</p>`;
   h += `<h3>Tile</h3><div class="sub">${esc(terrainName(c.cell))} · ${latlon(c.cell)} · ${fmt(Math.max(0, m.elev[c.cell]))} m</div><div class="sub">${(m.tmean[c.cell] / 10).toFixed(1)} °C mean · ${fmt(m.ppt[c.cell])} mm rain a year</div>`;
   if (st && others.length) h += `<h3>Other cities in ${esc(st.name)}</h3>${others.map((o) => `<span class="chip link" data-cell="${o.cell}">${esc(o.name)} · ${fmtPop(o.pop)}</span>`).join('')}`;
-  if (st) h += `<p class="sub" style="margin-top:10px">${esc(st.name)}: ${fmt(st.pop)} people (2024), ${st.cells} hexes.</p>`;
-  h += `<p class="src">${c.foreign ? 'Natural Earth populated places' : 'US Census Bureau, Vintage 2024 city and town population estimates'}</p>`;
+  if (st) h += `<p class="sub" style="margin-top:10px">${esc(st.name)}: ${fmt(st.pop)} people (${TX.popYear}), ${st.cells} hexes.</p>`;
+  h += `<p class="src">${c.foreign ? TX.foreignSource : TX.citySource}</p>`;
   return h;
 }
 
 // ---------- legend ----------
-const LEGENDS = {
-  rain: ['Annual rainfall (PRISM 1991–2020)', ['#8c510a', '#d8b365', '#f6e8c3', '#c7eae5', '#5ab4ac', '#01665e', '#003c30'], '0 mm', '2,400+ mm'],
-  temp: ['Mean temperature (PRISM 1991–2020)', ['#313695', '#4575b4', '#74add1', '#abd9e9', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026'], '−4 °C', '26 °C'],
+const legends = () => ({
+  rain: [`Annual rainfall (${TX.climate})`, ['#8c510a', '#d8b365', '#f6e8c3', '#c7eae5', '#5ab4ac', '#01665e', '#003c30'], '0 mm', `${fmt(TX.rainMax)}+ mm`],
+  temp: [`Mean temperature (${TX.climate})`, ['#313695', '#4575b4', '#74add1', '#abd9e9', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026'], '−4 °C', '26 °C'],
   elev: ['Elevation (AWS Terrain Tiles)', ['#1a9850', '#91cf60', '#d9ef8b', '#fee08b', '#fc8d59', '#b35806', '#7f3b08', '#ffffff'], '0 m', '4,000 m'],
-  people: ['County population density (Census 2024)', ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b', '#081d58'], '0 / km²', '2,000+ / km²'],
-};
+  people: [TX.people, ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b', '#081d58'], '0 / km²', '2,000+ / km²'],
+});
 function updateLegend() {
   const el = $('#legend');
-  if (LEGENDS[lens]) {
-    const [t, stops, a, b] = LEGENDS[lens];
+  const L = legends();
+  if (L[lens]) {
+    const [t, stops, a, b] = L[lens];
     el.innerHTML = `<b>${t}</b><div class="ramp" style="background:linear-gradient(90deg,${stops.join(',')})"></div><div class="ends"><span>${a}</span><span>${b}</span></div>`;
   } else if (lens === 'cover') {
     const used = [1, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 16];
     el.innerHTML = `<b>Land cover (NASA MODIS IGBP)</b><div class="grid2">${used.map((k) => `<span><i class="sw" style="background:${LC_COLORS[k]}"></i>${LANDCOVER[k]}</span>`).join('')}</div>`;
   } else if (lens === 'terrain') {
     el.innerHTML = `<b>Terrain</b><div class="grid2">${[3, 4, 5, 6, 7, 1].map((t) => `<span><i class="sw" style="background:rgb(${TERRAIN[t].color.map((v) => v * 255).join(',')})"></i>${TERRAIN[t].name}</span>`).join('')}<span><i class="sw" style="background:#2f5e2a"></i>Forest</span><span><i class="sw" style="background:#7a6a58"></i>Mountains</span></div>`;
-  } else el.innerHTML = '<b>States</b><div class="ends"><span>49 territories (48 + DC)</span></div>';
+  } else el.innerHTML = `<b>States</b><div class="ends"><span>${TX.states}</span></div>`;
 }
 
 // ---------- minimap ----------
 const mini = $('#minimap');
 const mctx = mini.getContext('2d');
 let miniBase;
-const MW = 240, MH = 160;
+let MW = 240, MH = 160;
 const mx = (x) => ((x - m.meta.x0) / (m.meta.cols * m.hw)) * MW;
 const my = (y) => ((m.meta.y1 - y) / (m.meta.rows * m.hh)) * MH;
 function drawMinimapBase() {
+  // Keep the map's shape, at most 240 × 180.
+  const ratio = (m.meta.rows * m.hh) / (m.meta.cols * m.hw);
+  MH = Math.min(180, Math.round(240 * ratio));
+  MW = Math.round(MH / ratio);
+  if (mini.height !== MH || mini.width !== MW) { mini.width = MW; mini.height = MH; mini.style.width = `${MW}px`; mini.style.height = `${MH}px`; }
   const img = mctx.createImageData(MW, MH);
   const c = new THREE.Color();
   for (let py = 0; py < MH; py++) for (let px = 0; px < MW; px++) {
@@ -404,6 +420,8 @@ function setupUI() {
   const us = m.states.reduce((a, s) => a + (s.pop || 0), 0);
   const cnt = (t) => m.resources.filter((r) => RES[r.type].kind === t).length;
   $('#stats').innerHTML = `<span>👥 <b>${fmtPop(us)}</b></span><span>🏙️ <b>${m.cities.filter((c) => !c.foreign).length}</b> cities</span><span>🗺️ <b>${fmt(m.states.reduce((a, s) => a + (s.cells || 0), 0))}</b> hexes</span><span style="color:var(--food)">🌾 ${cnt('Bonus')}</span><span style="color:var(--coin)">💎 ${cnt('Luxury')}</span><span style="color:var(--prod)">⚔️ ${cnt('Strategic')}</span><span>⚡ ${m.improvements.length}</span><span>🏞️ ${m.wonders.length}</span>`;
+  $('#about-lead').textContent = `Every hex of the ${REGIONS[REGION].name} map (${Math.round(m.hw)} km across, ${fmt(m.N)} of them) was computed from real datasets, downloaded and parsed into one map file. No hex was placed by hand.`;
+  $('#about-borders').textContent = TX.borders || '';
   $('#sources').innerHTML = m.sources.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');
 
   document.querySelectorAll('#lenses button').forEach((b) => b.addEventListener('click', () => {

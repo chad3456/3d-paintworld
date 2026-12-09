@@ -7,7 +7,9 @@
     "build": "vite build",
     "preview": "vite preview --port 5414 --host 127.0.0.1",
     "data:fetch": "node tools/fetch-data.mjs",
-    "data:build": "node tools/build-map.mjs"
+    "data:build": "node tools/build-map.mjs",
+    "data:fetch:india": "node tools/fetch-india.mjs",
+    "data:build:india": "node tools/build-india.mjs"
   },
   "dependencies": {
     "three": "0.186.1"

@@ -44,6 +44,9 @@ export const SOURCES = [
   ['modis/colormap.xml', 'https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_IGBP_Land_Cover_Type.xml'],
   ['gpw/density.png', `${GIBS}&LAYERS=GPW_Population_Density_2020&BBOX=${BBOX.join(',')}&WIDTH=3960&HEIGHT=3960`],
   ['gpw/colormap.xml', 'https://gibs.earthdata.nasa.gov/colormaps/v1.3/GPW_Population_Density_2020.xml'],
+  // Economic Survey 2025-26 (Ministry of Finance): the state-wise tables of its Statistical Appendix.
+  ...['1.10a', '1.10b', '1.11a', '1.11b', '3.3', '8.1', '8.2', '8.5', '8.6', '8.9a', '8.9b', '8.10', '8.11', '8.12', '8.13', '8.14', '8.15', '8.16', '8.17', '8.18']
+    .map((t) => [`es/tab${t}.pdf`, `https://www.indiabudget.gov.in/economicsurvey/doc/stat/tab${t}.pdf`]),
 ];
 
 // Terrain-RGB elevation tiles (AWS Open Data) at zoom 7 over the map area.

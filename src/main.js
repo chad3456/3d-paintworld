@@ -35,6 +35,10 @@ const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r,
 
 let m, W;
 let lens = 'terrain';
+const params = new URLSearchParams(location.search);
+// Economic Survey 2025-26 state statistics (India map only).
+let ES = null;
+let esId = params.get('stat') || 'pcnsdp';
 const show = { icons: true, grid: true, yields: false, borders: true };
 // Two maps, same game: India (default) and the lower 48 US states.
 const REGIONS = { india: { url: './map/india.json', name: 'India', flag: '🇮🇳' }, us: { url: './map/map.json', name: 'USA', flag: '🇺🇸' } };
@@ -51,6 +55,7 @@ async function start() {
   setProgress(0.65, 'Raising mountains and planting forests…');
   await frame();
   W = buildWorld(m, scene);
+  if (REGION === 'india') ES = await fetch('./map/india-es.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   setProgress(0.9, 'Founding cities…');
   await frame();
   setupLabels();
@@ -62,6 +67,7 @@ async function start() {
   else if (m.meta.camera) { controls.target.set(...m.meta.camera.target); camera.position.set(...m.meta.camera.position); }
   else { controls.target.set(-60, 0, -120); camera.position.set(-60, 3900, 1900); }
   controls.update();
+  if (params.get('lens')) document.querySelector(`#lenses button[data-lens="${params.get('lens')}"]:not([hidden])`)?.click();
   setProgress(1, 'Ready');
   $('#loading').classList.add('done');
   setTimeout(() => $('#loading').remove(), 800);
@@ -127,7 +133,7 @@ function setupLabels() {
     el.textContent = s.name;
     labelsEl.appendChild(el);
     const x = sx[k] / sn[k], y = sy[k] / sn[k];
-    return { el, pos: new THREE.Vector3(x, 12, -y), area: sn[k] };
+    return { el, k, name: s.name, pos: new THREE.Vector3(x, 12, -y), base: 12, area: sn[k], x, y };
   }).filter(Boolean);
   regionLabels = m.labels.map((l) => {
     const el = document.createElement('div');
@@ -150,9 +156,10 @@ function updateLabels(dist) {
   const boxes = [];
   const overlaps = (b) => boxes.some((a) => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1]);
   // Cities, biggest first; smaller ones appear as you zoom in.
-  const minSize = dist > 3200 ? 9 : dist > 2200 ? 7 : dist > 1400 ? 5 : dist > 800 ? 3 : 0;
+  // In the Survey lens the states are the subject, so cities only appear close up.
+  const minSize = lens === 'es' ? (dist > 1800 ? 99 : dist > 1000 ? 9 : 5) : dist > 3200 ? 9 : dist > 2200 ? 7 : dist > 1400 ? 5 : dist > 800 ? 3 : 0;
   for (const ce of cityEls) {
-    let p = ce.size >= minSize || (ce.c.capital && dist < 2600) ? toScreen(ce.pos) : null;
+    let p = ce.size >= minSize || (ce.c.capital && dist < (lens === 'es' ? 1000 : 2600)) ? toScreen(ce.pos) : null;
     if (p && (p[0] < -60 || p[0] > innerWidth + 60 || p[1] < 0 || p[1] > innerHeight + 30)) p = null;
     if (p) {
       if (!ce.w) { ce.el.style.display = ''; ce.w = ce.el.offsetWidth || 90; ce.el.style.display = 'none'; }
@@ -165,7 +172,7 @@ function updateLabels(dist) {
   }
   for (const s of stateLabels) {
     let p = dist > 900 ? toScreen(s.pos) : null;
-    if (p && dist > 3000 && s.area < 60) p = null;
+    if (p && dist > 3000 && s.area < (lens === 'es' ? 25 : 60)) p = null;
     if (p) {
       const w = s.el.textContent.length * 9 + 20;
       const b = [p[0] - w / 2, p[1] - 10, p[0] + w / 2, p[1] + 10];
@@ -235,20 +242,34 @@ function tipFor(i, x, y) {
   if (ri >= 0) lines.push(`${RES[m.resources[ri].type].icon} ${RES[m.resources[ri].type].name}`);
   if (ii >= 0) lines.push(`${IMPROVEMENT[m.improvements[ii].type].icon} ${m.improvements[ii].name}`);
   if (m.river[i] && !m.isWater(i)) lines.push('〰️ River');
-  tip.innerHTML = `<h4>${esc(title)}</h4>${lines.filter(Boolean).map((l) => `<div class="row">${esc(l)}</div>`).join('')}${m.terrain[i] ? yieldHtml(yields(m, i)) : ''}`;
+  if (lens === 'es' && ES && m.owner[i]) {
+    const d = esInd(), code = m.states[m.owner[i]].abbr, v = d.values[code];
+    const r = esRank(d, code);
+    title = m.states[m.owner[i]].name;
+    lines.length = 0;
+    lines.push(`${d.label}: ${v == null ? 'not reported' : esFmt(d, v, true)}`, r ? `Rank ${r[0]} of ${r[1]}${d.better ? '' : ' (highest first)'}` : '', 'Click for the state scorecard');
+  }
+  tip.innerHTML = `<h4>${esc(title)}</h4>${lines.filter(Boolean).map((l) => `<div class="row">${esc(l)}</div>`).join('')}${m.terrain[i] && lens !== 'es' ? yieldHtml(yields(m, i)) : ''}`;
   tip.hidden = false;
   tip.style.left = `${Math.min(innerWidth - 290, x + 16)}px`;
   tip.style.top = `${Math.min(innerHeight - 140, y + 16)}px`;
 }
 
 function select(i) {
+  if (lens === 'es' && ES && i >= 0 && !m.owner[i]) i = -1; // the Survey lens is about states only
   placeRing(W.select, i);
   W.cityArea.clear();
-  if (i < 0) { $('#panel').hidden = true; return; }
+  if (i < 0) { $('#panel').hidden = true; if (esSelected) { esSelected = null; if (lens === 'es') esRankList(); } return; }
   const panel = $('#panel'), body = $('#panel-body');
   const ci = m.cityAt[i];
-  body.innerHTML = ci >= 0 ? cityHtml(ci) : tileHtml(i);
+  const esState = lens === 'es' && ES && m.owner[i] ? m.owner[i] : 0;
+  body.innerHTML = esState ? esStateHtml(esState) : ci >= 0 ? cityHtml(ci) : tileHtml(i);
   panel.hidden = false;
+  esSelected = esState ? m.states[esState].abbr : null;
+  esSelCell = i;
+  if (lens === 'es') esRankList();
+  body.querySelectorAll('[data-es]').forEach((a) => a.addEventListener('click', () => { esPick(a.dataset.es); select(i); }));
+  if (esState) return;
   body.querySelectorAll('[data-cell]').forEach((a) => a.addEventListener('click', () => { const c = +a.dataset.cell; select(c); jump(c, 300); }));
   if (ci >= 0) {
     // Outline the city's workable tiles (radius 3).
@@ -347,7 +368,10 @@ const legends = () => ({
 function updateLegend() {
   const el = $('#legend');
   const L = legends();
-  if (L[lens]) {
+  if (lens === 'es' && ES) {
+    const d = esInd(), sc = esScale(d), stops = esStops(d);
+    el.innerHTML = `<b>${esc(d.label)} · ${esc(d.year)}</b><div class="ramp" style="background:linear-gradient(90deg,${stops.join(',')})"></div><div class="ends"><span>${esFmt(d, sc.lo)}</span>${sc.log ? '<span>log scale</span>' : ''}<span>${esFmt(d, sc.hi)}</span></div><div class="ends"><span>${d.better === 'low' ? '◀ better' : d.better === 'high' ? '' : esc(d.unit)}</span><span><i class="sw" style="background:#585d66"></i>not reported</span><span>${d.better === 'high' ? 'better ▶' : ''}</span></div>`;
+  } else if (L[lens]) {
     const [t, stops, a, b] = L[lens];
     el.innerHTML = `<b>${t}</b><div class="ramp" style="background:linear-gradient(90deg,${stops.join(',')})"></div><div class="ends"><span>${a}</span><span>${b}</span></div>`;
   } else if (lens === 'cover') {
@@ -356,6 +380,155 @@ function updateLegend() {
   } else if (lens === 'terrain') {
     el.innerHTML = `<b>Terrain</b><div class="grid2">${[3, 4, 5, 6, 7, 1].map((t) => `<span><i class="sw" style="background:rgb(${TERRAIN[t].color.map((v) => v * 255).join(',')})"></i>${TERRAIN[t].name}</span>`).join('')}<span><i class="sw" style="background:#2f5e2a"></i>Forest</span><span><i class="sw" style="background:#7a6a58"></i>Mountains</span></div>`;
   } else el.innerHTML = `<b>States</b><div class="ends"><span>${TX.states}</span></div>`;
+}
+
+// ---------- Economic Survey 2025-26: state statistics lens ----------
+// Each state is coloured by its value on the chosen indicator, with a pillar of matching height,
+// a ranked list to compare states, and a scorecard of every indicator when a state is clicked.
+const ES_GOOD = ['#c0392b', '#e8743b', '#f4c95d', '#d9ecd0', '#7cc3a5', '#2a8c82', '#1b5e7a']; // worse -> better
+const ES_PLAIN = ['#f3e9ff', '#d1b8f0', '#a585d6', '#7b5bb5', '#56398f', '#33206a']; // less -> more, no "better"
+const esStops = (d) => (d.better ? (d.better === 'high' ? ES_GOOD : [...ES_GOOD].reverse()) : ES_PLAIN);
+const esInd = () => ES.indicators.find((d) => d.id === esId) || ES.indicators[0];
+let esSelected = null, esSelCell = -1;
+const esBars = new THREE.Group();
+esBars.visible = false;
+scene.add(esBars);
+function esFmt(d, v, unit = false) {
+  if (v == null) return '—';
+  const n = d.fmt === 'inr' ? `₹${Math.round(v).toLocaleString('en-IN')}` : v.toLocaleString('en-IN', { minimumFractionDigits: +d.fmt.slice(1) || 0, maximumFractionDigits: +d.fmt.slice(1) || 0 });
+  if (!unit) return d.unit === '%' ? `${n}%` : d.unit.startsWith('₹ lakh') ? `₹${n}L cr` : n;
+  return d.fmt === 'inr' ? `${n}${d.unit === '₹' ? '' : ` ${d.unit.replace(/^₹ ?/, '')}`}` : d.unit === '%' ? `${n}%` : `${n} ${d.unit}`;
+}
+function esScale(d) {
+  const vals = Object.values(d.values);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  // Very lopsided measures (the size of an economy, bank deposits) read better on a log scale.
+  const log = lo > 0 && hi / lo > 25 && /lakh crore/.test(d.unit);
+  const t = (v) => (log ? Math.log(v / lo) / Math.log(hi / lo) : (v - lo) / (hi - lo || 1));
+  return { lo, hi, log, t };
+}
+const esCol = new THREE.Color(), esCol2 = new THREE.Color();
+function esColor(d, v) {
+  const stops = esStops(d), t = Math.max(0, Math.min(1, esScale(d).t(v)));
+  const k = Math.min(stops.length - 2, Math.floor(t * (stops.length - 1)));
+  return esCol.set(stops[k]).lerp(esCol2.set(stops[k + 1]), t * (stops.length - 1) - k);
+}
+// Rank 1 is the best state (or the highest value where "better" does not apply).
+function esRank(d, code) {
+  const v = d.values[code];
+  if (v == null) return null;
+  const all = Object.values(d.values);
+  const ahead = all.filter((x) => (d.better === 'low' ? x < v : x > v)).length;
+  return [ahead + 1, all.length];
+}
+const esStateIdx = () => new Map(m.states.map((s, k) => [s.abbr, k]));
+function esSetup() {
+  document.querySelector('#lenses button[data-lens="es"]').hidden = false;
+  const groups = [...new Set(ES.indicators.map((d) => d.group))];
+  $('#es-pick').innerHTML = groups.map((g) => `<optgroup label="${esc(g)}">${ES.indicators.filter((d) => d.group === g).map((d) => `<option value="${d.id}">${esc(d.label)} (${esc(d.year)})</option>`).join('')}</optgroup>`).join('');
+  $('#es-pick').value = esInd().id;
+  $('#es-pick').addEventListener('change', (e) => { esPick(e.target.value); if (esSelected && !$('#panel').hidden) select(esSelCell); });
+  $('#es-bars').addEventListener('change', () => { esBars.visible = lens === 'es' && $('#es-bars').checked; esLabels(true); });
+  $('#es-rank').addEventListener('click', (e) => {
+    const li = e.target.closest('li[data-code]');
+    if (!li) return;
+    const k = esStateIdx().get(li.dataset.code);
+    const lbl = stateLabels.find((s) => s.k === k);
+    const cell = lbl ? esAnchor(k, lbl) : -1;
+    if (cell >= 0) { select(cell); jump(cell, Math.max(1700, Math.min(2600, Math.sqrt(lbl.area) * 75))); }
+  });
+  // Pillars: one hex prism per state, stood on the state's hex nearest its centre.
+  const geo = new THREE.CylinderGeometry(1, 1, 1, 6).translate(0, 0.5, 0);
+  const mat = new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#222222' });
+  const bars = new THREE.InstancedMesh(geo, mat, m.states.length);
+  bars.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  esBars.add(bars);
+  esBars.userData.mesh = bars;
+}
+function esAnchor(k, lbl) {
+  if (lbl.cell !== undefined) return lbl.cell;
+  let best = -1, bd = Infinity;
+  for (let i = 0; i < m.N; i++) if (m.owner[i] === k && !m.isWater(i)) { const dd = (m.cx(i) - lbl.x) ** 2 + (m.cy(i) - lbl.y) ** 2; if (dd < bd) { bd = dd; best = i; } }
+  lbl.cell = best;
+  return best;
+}
+function esPick(id) {
+  esId = id;
+  $('#es-pick').value = id;
+  const u = new URL(location.href);
+  u.searchParams.set('lens', 'es'); u.searchParams.set('stat', id);
+  history.replaceState(null, '', u);
+  if (lens === 'es') { esApply(); applyLens(m, W, 'es'); drawMinimapBase(); drawMinimap(); updateLegend(); }
+}
+function esApply() {
+  const d = esInd();
+  m.esStateColors = m.states.map((s) => (d.values[s.abbr] != null ? `#${esColor(d, d.values[s.abbr]).getHexString()}` : null));
+  const sc = esScale(d);
+  const bars = esBars.userData.mesh, o = new THREE.Object3D(), r = m.meta.size * 2.6;
+  m.states.forEach((s, k) => {
+    const v = d.values[s.abbr], lbl = stateLabels.find((q) => q.k === k);
+    const cell = lbl ? esAnchor(k, lbl) : -1;
+    if (v == null || cell < 0) { o.scale.set(0, 0, 0); o.position.set(0, -10, 0); }
+    else {
+      const h = 25 + 430 * Math.max(0, Math.min(1, sc.t(v)));
+      o.position.set(m.cx(cell), m.H[cell], -m.cy(cell));
+      o.scale.set(r, h, r);
+      if (lbl) lbl.top = m.H[cell] + h;
+    }
+    o.updateMatrix();
+    bars.setMatrixAt(k, o.matrix);
+    bars.setColorAt(k, v == null ? esCol.set('#555') : esColor(d, v));
+  });
+  bars.instanceMatrix.needsUpdate = true;
+  if (bars.instanceColor) bars.instanceColor.needsUpdate = true;
+  esBars.visible = $('#es-bars').checked;
+  esLabels(true);
+  const n = Object.keys(d.values).length;
+  $('#es-meta').innerHTML = `<b>${esc(d.label)}</b>, ${esc(d.year)} · ${esc(d.unit)}<br>${esc(d.note || '')}${d.older?.length ? ` <i>(older year: ${d.older.map(esc).join(', ')})</i>` : ''}${d.india != null ? `<br><span class="india">India: ${esFmt(d, d.india, true)}</span>` : ''}`;
+  $('#es-count').textContent = `${n} states and UTs · ${d.better === 'low' ? 'lowest first' : 'highest first'}`;
+  $('#es-src').innerHTML = `Source: <a href="${ES.url}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(d.source)}</a>`;
+  esRankList();
+}
+function esRankList() {
+  const d = esInd(), idx = esStateIdx(), sc = esScale(d);
+  const rows = Object.entries(d.values).sort((a, b) => (d.better === 'low' ? a[1] - b[1] : b[1] - a[1]));
+  const html = [];
+  let rank = 0, prev = null;
+  rows.forEach(([code, v], j) => {
+    if (v !== prev) rank = j + 1;
+    prev = v;
+    if (d.india != null && (d.better === 'low' ? v > d.india : v < d.india) && !html.some((h) => h.includes('class="india"'))) html.push(`<li class="india"><span class="r"></span><span class="n">India</span><span class="b"><i style="width:${Math.max(2, sc.t(d.india) * 100)}%;background:var(--gold2)"></i></span><span class="v">${esFmt(d, d.india)}</span></li>`);
+    const s = m.states[idx.get(code)];
+    html.push(`<li data-code="${code}" class="${code === esSelected ? 'on' : ''}"><span class="r">${rank}</span><span class="n" title="${esc(s?.name || code)}">${esc(s?.name || code)}</span><span class="b"><i style="width:${Math.max(2, sc.t(v) * 100)}%;background:#${esColor(d, v).getHexString()}"></i></span><span class="v">${esFmt(d, v)}</span></li>`);
+  });
+  $('#es-rank').innerHTML = html.join('');
+}
+// In this lens the state names carry their value and float above the pillars.
+function esLabels(on) {
+  const d = ES && esInd();
+  for (const s of stateLabels) {
+    const code = m.states[s.k].abbr, v = on && d ? d.values[code] : undefined;
+    if (on && d) s.el.innerHTML = `${esc(s.name)}<small>${v == null ? 'n/a' : esFmt(d, v)}</small>`;
+    else s.el.textContent = s.name;
+    s.pos.y = on && esBars.visible && s.top ? s.top + 14 : s.base;
+  }
+  lastLabels = '';
+}
+function esStateHtml(k) {
+  const s = m.states[k], code = s.abbr;
+  let h = `<h2>${esc(s.name)}</h2><div class="sub">${s.ut ? 'Union territory' : 'State'} · ${fmtPop(s.pop)} people (${TX.popYear}) · ${fmt(s.cells)} hexes</div>`;
+  h += `<p class="sub">Economic Survey 2025-26 figures. Rank is among the states and UTs the table covers; 1 is best. Click a row to map it.</p>`;
+  const groups = [...new Set(ES.indicators.map((d) => d.group))];
+  for (const g of groups) {
+    h += `<h3>${esc(g)}</h3>`;
+    for (const d of ES.indicators.filter((x) => x.group === g)) {
+      const v = d.values[code], r = esRank(d, code);
+      const col = v == null ? '#555' : `#${esColor(d, v).getHexString()}`;
+      h += `<div class="esrow${d.id === esId ? ' on' : ''}" data-es="${d.id}" title="${esc(d.note || '')} ${esc(d.source)}"><span class="k">${esc(d.label)} <small>${esc(d.year)}</small></span><span class="v">${v == null ? '<span style="color:var(--muted)">—</span>' : esFmt(d, v)}</span><span class="rk" style="background:${col}">${r ? `${r[0]}/${r[1]}` : 'n/a'}</span></div>`;
+    }
+  }
+  h += `<p class="src">Source: ${esc(ES.title)}, Statistical Appendix (${esc(ES.publisher)}). Hover a row for its table.</p>`;
+  return h;
 }
 
 // ---------- minimap ----------
@@ -422,11 +595,23 @@ function setupUI() {
   $('#stats').innerHTML = `<span>👥 <b>${fmtPop(us)}</b></span><span>🏙️ <b>${m.cities.filter((c) => !c.foreign).length}</b> cities</span><span>🗺️ <b>${fmt(m.states.reduce((a, s) => a + (s.cells || 0), 0))}</b> hexes</span><span style="color:var(--food)">🌾 ${cnt('Bonus')}</span><span style="color:var(--coin)">💎 ${cnt('Luxury')}</span><span style="color:var(--prod)">⚔️ ${cnt('Strategic')}</span><span>⚡ ${m.improvements.length}</span><span>🏞️ ${m.wonders.length}</span>`;
   $('#about-lead').textContent = `Every hex of the ${REGIONS[REGION].name} map (${Math.round(m.hw)} km across, ${fmt(m.N)} of them) was computed from real datasets, downloaded and parsed into one map file. No hex was placed by hand.`;
   $('#about-borders').textContent = TX.borders || '';
-  $('#sources').innerHTML = m.sources.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');
+  const sources = ES ? [...m.sources, ['State statistics (Survey lens)', `${ES.title}, Statistical Appendix, ${ES.publisher}`, `${ES.indicators.length} indicators`]] : m.sources;
+  $('#sources').innerHTML = sources.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');
 
   document.querySelectorAll('#lenses button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('#lenses button').forEach((x) => x.classList.toggle('on', x === b));
     lens = b.dataset.lens;
+    $('#es').hidden = lens !== 'es';
+    $('#toggles').hidden = lens === 'es';
+    if (lens === 'es') {
+      esApply();
+      // From the overview, tilt the camera so the pillars read as 3D, and move India clear of the panel.
+      if (camera.position.distanceTo(controls.target) > 2500 && innerWidth > 760) {
+        const toT = new THREE.Vector3(-200, 0, 260);
+        fly = { t: 0, fromT: controls.target.clone(), fromP: camera.position.clone(), toT, toP: toT.clone().add(new THREE.Vector3(0, 3300, 2700)) };
+      }
+    } else { esBars.visible = false; esLabels(false); }
+    if (!$('#panel').hidden) select(-1);
     applyLens(m, W, lens);
     const data = lens !== 'terrain';
     for (const k of ['conifers', 'broad', 'farms', 'reeds', 'dunes', 'hills']) W[k].visible = !data;
@@ -442,6 +627,7 @@ function setupUI() {
     for (const k of ['resources', 'improvements']) W[k].visible = show.icons;
   }));
   updateLegend();
+  if (ES) esSetup();
 
   // Search.
   const index = [
@@ -523,7 +709,7 @@ function tick() {
   scene.fog.near = dist * 1.1;
   scene.fog.far = dist * 3.2 + 800;
   W.waterMat.uniforms.uTime.value += dt;
-  const iconsOn = show.icons && dist < 2600;
+  const iconsOn = show.icons && dist < 2600 && lens !== 'es';
   W.resources.visible = W.improvements.visible = iconsOn;
   W.wonders.visible = dist < 4200;
   for (const k of ['conifers', 'broad', 'reeds', 'farms']) if (lens === 'terrain') W[k].visible = dist < 3800;

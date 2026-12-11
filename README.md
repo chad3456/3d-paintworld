@@ -31,10 +31,36 @@ India and its borderlands are cut into 36,120 hexes, each 19 km across; 10,939 o
 | Cities, estates, parks, peaks | Natural Earth populated places; GeoNames (CC BY 4.0) |
 | Power plants | WRI Global Power Plant Database v1.3 |
 | Minerals | USGS Mineral Resources Data System |
+| State statistics | Economic Survey 2025-26, Statistical Appendix (Ministry of Finance) |
+
+### Economic Survey lens
+
+The 📊 **Survey** lens maps state-wise figures from the Statistical Appendix of the [Economic Survey 2025-26](https://www.indiabudget.gov.in/economicsurvey/).
+
+- Each state is coloured by its value, from red (worse) to teal (better). Measures with no "better" direction, such as fertility, use purple.
+- Each state has a pillar whose height shows the value.
+- A ranked list compares the states, with the all-India figure marked where the survey prints one.
+- Clicking a state opens a scorecard of every indicator, with its rank.
+- Links can be shared, e.g. `?lens=es&stat=imr`.
+
+The 29 indicators:
+
+| Group | Indicators (table) |
+| --- | --- |
+| Economy | per capita NSDP and NSDP 2024-25 (1.10A, 1.11A); NSDP and per capita growth 2023-24 (1.10B, 1.11B); multidimensional poverty 2022-23; rural and urban MPCE 2023-24 (8.9A) |
+| Money | bank deposits, credit and credit–deposit ratio, March 2025 (3.3) |
+| Jobs | LFPR, WPR and unemployment, July–September 2025 (8.10–8.12) |
+| Health | life expectancy 2019-23 and TFR 2023 (8.1); birth, death and infant mortality rates 2023 (8.2); under-five mortality, maternal mortality, sex ratio at birth and the NITI Health Index (8.9A) |
+| Nutrition | stunting, wasting and underweight, NFHS-5 (8.15–8.17) |
+| Education and living | literacy 2011 (8.5); School Education Quality Index and secondary drop-out (8.9A); safe drinking water 2011 (8.6) |
+
+`tools/build-es.mjs` reads the PDF tables with `pdftotext -layout`. It places each figure by its position under the table's numbered columns, so blank cells don't shift values. It writes the result to `public/map/india-es.json`.
+
+Some tables cover only the larger states, so smaller states show as "not reported" there.
 
 ```bash
 npm run data:fetch:india
-npm run data:build:india
+npm run data:build:india   # also builds the Economic Survey statistics (needs pdftotext)
 ```
 
 ## United States
@@ -92,6 +118,6 @@ npm run data:build   # rasterises and samples everything into public/map/map.jso
 | Inspect a hex | Click it |
 | Fly in | Double-click |
 | Search | `/` |
-| Switch lens | Lens buttons on the left: terrain, states, population density, rainfall, temperature, elevation, land cover |
+| Switch lens | Lens buttons on the left: terrain, states, Economic Survey statistics (India), population density, rainfall, temperature, elevation, land cover |
 
 Built with three.js and Vite.

@@ -423,6 +423,10 @@ export function applyLens(m, groups, lens) {
       if (!m.countyArea) { m.countyArea = new Float32Array(m.counties.length); const a = 1.5 * Math.sqrt(3) * m.meta.size ** 2; for (let q = 0; q < m.N; q++) if (m.owner[q] && !m.isWater(q)) m.countyArea[m.county[q]] += a; }
       const dens = co && m.countyArea[m.county[i]] ? co[2] / m.countyArea[m.county[i]] : 0;
       out = ramp(['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b', '#081d58'], Math.log10(1 + dens) / 3.3);
+    } else if (lens === 'es') {
+      // Economic Survey lens: each state's colour is worked out in main.js; no data stays grey.
+      const col = m.owner[i] ? m.esStateColors?.[m.owner[i]] : null;
+      out = c.set(col || (m.owner[i] ? '#585d66' : '#33373d'));
     } else if (lens === 'cover') out = c.set(['#000', '#05450a', '#086a10', '#54a708', '#78d203', '#009900', '#c6b044', '#dcd159', '#dade48', '#fbff13', '#b6ff05', '#27ff87', '#c24f44', '#a5a5a5', '#ff6d4c', '#69fff8', '#f9ffa4', '#1c0dff'][m.landcover[i]] || '#000');
     const v = [out.r, out.g, out.b];
     cache.set(i, v);

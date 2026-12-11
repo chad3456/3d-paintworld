@@ -9,7 +9,7 @@
     "data:fetch": "node tools/fetch-data.mjs",
     "data:build": "node tools/build-map.mjs",
     "data:fetch:india": "node tools/fetch-india.mjs",
-    "data:build:india": "node tools/build-india.mjs"
+    "data:build:india": "node tools/build-india.mjs && node tools/build-es.mjs"
   },
   "dependencies": {
     "three": "0.186.1"

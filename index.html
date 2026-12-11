@@ -24,6 +24,7 @@
   <nav id="lenses" aria-label="Map lenses">
     <button data-lens="terrain" class="on" title="Terrain">🗺️<span>Terrain</span></button>
     <button data-lens="political" title="States">🏛️<span>States</span></button>
+    <button data-lens="es" title="Economic Survey 2025-26: state-wise statistics" hidden>📊<span>Survey</span></button>
     <button data-lens="people" title="Population density">👥<span>People</span></button>
     <button data-lens="rain" title="Rainfall">🌧️<span>Rain</span></button>
     <button data-lens="temp" title="Temperature">🌡️<span>Heat</span></button>
@@ -39,6 +40,15 @@
   </div>
 
   <div id="legend"></div>
+
+  <section id="es" hidden aria-label="Economic Survey statistics">
+    <div class="es-head"><b>📊 Economic Survey 2025-26</b><small>State-wise statistics, Government of India</small></div>
+    <select id="es-pick" aria-label="Statistic"></select>
+    <div id="es-meta"></div>
+    <div class="es-sort"><span id="es-count"></span><label><input type="checkbox" id="es-bars" checked /> 3D pillars</label></div>
+    <ol id="es-rank"></ol>
+    <p class="fine" id="es-src"></p>
+  </section>
 
   <aside id="panel" hidden>
     <button class="close" aria-label="Close">×</button>

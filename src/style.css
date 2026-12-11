@@ -55,6 +55,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Economic Survey panel */
 #es { position: fixed; left: 80px; top: 64px; width: 300px; max-height: calc(100vh - 190px); display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--gold); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45); z-index: 6; font-size: 12px; }
 #es[hidden] { display: none; }
+#es { overflow: hidden; }
+#es > * { flex-shrink: 0; }
 #es .es-head b { display: block; font: 700 14px Cinzel, serif; color: var(--gold2); }
 #es .es-head small { color: var(--muted); }
 #es-pick { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(224, 180, 90, 0.6); background: #0b1622; color: var(--text); font: 600 13px Inter, sans-serif; }
@@ -63,7 +65,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #es-meta .india { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: var(--text); }
 #es .es-sort { display: flex; justify-content: space-between; color: var(--muted); }
 #es .es-sort label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
-#es-rank { list-style: none; margin: 0; padding: 0 2px 0 0; overflow: auto; min-height: 80px; }
+#es-rank { list-style: none; margin: 0; padding: 0 2px 0 0; overflow: auto; flex: 1 1 auto !important; min-height: 60px; }
 #es-rank li { display: grid; grid-template-columns: 22px 104px 1fr auto; gap: 6px; align-items: center; padding: 2px 4px; border-radius: 4px; cursor: pointer; }
 #es-rank li:hover, #es-rank li.on { background: rgba(224, 180, 90, 0.18); }
 #es-rank li.india { cursor: default; color: var(--gold2); font-weight: 700; background: rgba(224, 180, 90, 0.08); }
@@ -154,7 +156,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #lenses { top: auto; bottom: 12px; left: 12px; right: 12px; flex-direction: row; overflow-x: auto; }
   #lenses button { flex: 0 0 52px; height: 48px; }
   #toggles { top: 128px; left: 12px; }
-  #es { left: 12px; right: 12px; width: auto; top: 112px; max-height: 34vh; }
+  #es { left: 12px; right: 12px; width: auto; top: 112px; max-height: 40vh; }
+  #es .es-head small, #es-meta .note { display: none; }
   #legend { left: 12px; bottom: 72px; }
   #mini, #about-btn { display: none; }
   #panel { left: 12px; right: 12px; width: auto; top: auto; bottom: 72px; max-height: 46vh; }

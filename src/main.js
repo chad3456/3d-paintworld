@@ -484,7 +484,7 @@ function esApply() {
   esBars.visible = $('#es-bars').checked;
   esLabels(true);
   const n = Object.keys(d.values).length;
-  $('#es-meta').innerHTML = `<b>${esc(d.label)}</b>, ${esc(d.year)} · ${esc(d.unit)}<br>${esc(d.note || '')}${d.older?.length ? ` <i>(older year: ${d.older.map(esc).join(', ')})</i>` : ''}${d.india != null ? `<br><span class="india">India: ${esFmt(d, d.india, true)}</span>` : ''}`;
+  $('#es-meta').innerHTML = `<b>${esc(d.label)}</b>, ${esc(d.year)} · ${esc(d.unit)}<span class="note"><br>${esc(d.note || '')}${d.older?.length ? ` <i>(older year: ${d.older.map(esc).join(', ')})</i>` : ''}</span>${d.india != null ? `<br><span class="india">India: ${esFmt(d, d.india, true)}</span>` : ''}`;
   $('#es-count').textContent = `${n} states and UTs · ${d.better === 'low' ? 'lowest first' : 'highest first'}`;
   $('#es-src').innerHTML = `Source: <a href="${ES.url}" target="_blank" rel="noopener" style="color:var(--gold2)">${esc(d.source)}</a>`;
   esRankList();

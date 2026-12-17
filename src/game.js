@@ -1,4 +1,5 @@
 import { STORIES, FAKES, STATES, PANEL } from './stories.js';
+import { ROASTS, ROAST_ASK } from './roasts.js';
 
 // ---------- helpers ----------
 const $ = (s, el = document) => el.querySelector(s);
@@ -58,9 +59,10 @@ const HOST_LINES = {
 
 const ROUNDS = [
   { key: 'rf', no: 1, title: 'Sach Ya Bakwaas?', blurb: 'One headline. Did it really happen in India, or did our writers make it up? Choose wisely. Both options are believable.' },
-  { key: 'fill', no: 2, title: 'Khabar Poori Karo', blurb: 'Real headline, one word missing. Fill the blank. Every option sounds wrong, because this is India.' },
-  { key: 'state', no: 3, title: 'Kahaan Pe Hua?', blurb: 'Here\'s the headline. Name the state. No, "obviously Bihar" is not always correct.' },
-  { key: 'rapid', no: 4, title: 'Rapid Fire Bakwaas', blurb: '40 seconds. Real or bakwaas? As many as you can. +5 each. Think fast, forward later.' },
+  { key: 'roast', no: 2, title: 'Sahi Kaun? Galat Kaun?', blurb: 'Netas, filmstars, billionaires and world news. Four options: sometimes you pick the one that really happened, sometimes the one we made up. Read the question twice. The truth is sillier than the jokes.' },
+  { key: 'fill', no: 3, title: 'Khabar Poori Karo', blurb: 'Real headline, one word missing. Fill the blank. Every option sounds wrong, because this is India.' },
+  { key: 'state', no: 4, title: 'Kahaan Pe Hua?', blurb: 'Here\'s the headline. Name the state. No, "obviously Bihar" is not always correct.' },
+  { key: 'rapid', no: 5, title: 'Rapid Fire Bakwaas', blurb: '40 seconds. Real or bakwaas? As many as you can. +5 each. Think fast, forward later.' },
 ];
 
 function newGame(name) {
@@ -71,10 +73,13 @@ function newGame(name) {
   // State round: pick stories with different states so the answers don't repeat.
   const state = [];
   for (const s of [...real]) if (state.length < 3 && !state.some((x) => x.state === s.state)) { state.push(s); real.splice(real.indexOf(s), 1); }
+  // Roast round: mix "which is true?" and "which is made up?" questions.
+  const rs = shuffle(ROASTS);
+  const roast = shuffle([...rs.filter((x) => x.type === 'true').slice(0, 3), ...rs.filter((x) => x.type === 'false').slice(0, 2)]);
   const rapid = shuffle([...real.map((s) => ({ kind: 'real', s })), ...fakes.map((f) => ({ kind: 'fake', f }))]);
   S = {
     name: name || 'You', scores: { me: 0, pinky: 0, sid: 0, tauji: 0 }, streak: 0, best: 0, correct: 0, asked: 0,
-    life: { forward: true, tauji: true }, used: [], plan: { rf, fill, state, rapid },
+    life: { forward: true, tauji: true }, used: [], roasts: [], plan: { rf, roast, fill, state, rapid },
   };
   strip();
   run();
@@ -110,7 +115,7 @@ function roundCard(r) {
 function roundIntro(r) {
   const leader = Object.entries(S.scores).sort((a, b) => b[1] - a[1])[0];
   const lead = leader[1] === 0 ? 'Nobody has scored yet. Just like my career.' : leader[0] === 'me' ? `<b>${esc(S.name)}</b> is leading. The panel is pretending not to care.` : `<b>${PANEL.find((p) => p.id === leader[0]).name}</b> is leading. ${esc(S.name)}, please do something.`;
-  return { rf: `Welcome to <b>Breaking Bakwaas</b>, the only quiz where the news is weirder than the jokes. ${lead}`, fill: lead, state: `${lead} Geography time. Your school teacher is watching.`, rapid: `${lead} Final round. Points double the stress, not the score.` }[r.key];
+  return { rf: `Welcome to <b>Breaking Bakwaas</b>, the only quiz where the news is weirder than the jokes. ${lead}`, roast: `${lead} Now we roast the famous. Every "real" option is real and sourced, so if you're offended, take it up with the news.`, fill: lead, state: `${lead} Geography time. Your school teacher is watching.`, rapid: `${lead} Final round. Points double the stress, not the score.` }[r.key];
 }
 
 // ---------- a question ----------
@@ -118,6 +123,10 @@ function build(r, item) {
   if (r.key === 'rf') {
     const real = item.kind === 'real';
     return { kicker: 'SACH YA BAKWAAS?', hl: esc(real ? item.s.headline : item.f.headline), options: ['Sach hai (real)', 'Bakwaas (made up)'], answer: real ? 0 : 1, binary: true, story: real ? item.s : null, fake: real ? null : item.f };
+  }
+  if (r.key === 'roast') {
+    const opts = shuffle(item.options);
+    return { kicker: ROAST_ASK[item.type], hl: `<span class="who">${esc(item.who)}</span>${esc(item.prompt)}`, options: opts, answer: opts.indexOf(item.options[0]), roast: item, long: true };
   }
   if (r.key === 'fill') {
     const opts = shuffle(item.fill.options);
@@ -146,7 +155,7 @@ async function question(r, item, k, n) {
     <div class="qhead"><span>Round ${r.no} · ${r.title}</span><span>Q ${k + 1}/${n}</span></div>
     <div class="timer"><i id="bar"></i></div>
     <div class="lower3"><span class="kicker">${q.kicker}</span><div class="hl">${q.hl}</div></div>
-    <div class="opts ${q.binary ? 'rf' : ''}">${q.options.map((o, i) => `<button class="opt ${q.binary ? (i ? 'fake' : 'real') : ''}" data-i="${i}" data-k="${keys[i]}">${esc(o)}</button>`).join('')}</div>
+    <div class="opts ${q.binary ? 'rf' : ''} ${q.long ? 'long' : ''}">${q.options.map((o, i) => `<button class="opt ${q.binary ? (i ? 'fake' : 'real') : ''}" data-i="${i}" data-k="${keys[i]}">${esc(o)}</button>`).join('')}</div>
     <div class="lifelines">
       <button class="life" id="l-forward" ${!S.life.forward || q.binary ? 'disabled' : ''} title="Removes two wrong answers. Once per game.">📲 Aunty ka Forward (50:50)</button>
       <button class="life" id="l-tauji" ${!S.life.tauji ? 'disabled' : ''} title="Tauji whispers his guess. He is usually right. Usually. Once per game.">👴 Ask Tauji</button>
@@ -229,7 +238,17 @@ async function question(r, item, k, n) {
   // The reveal: what really happened, and the receipt.
   const verdict = mine < 0 ? pick(HOST_LINES.slow) : pick(ok ? HOST_LINES.right : HOST_LINES.wrong);
   let body;
-  if (q.story) {
+  if (q.roast) {
+    const x = q.roast;
+    S.roasts.push(x);
+    const lead = x.type === 'true'
+      ? `<span class="stamp real">SACH</span> ${esc(x.options[0])}`
+      : `<span class="stamp fake">BAKWAAS</span> ${esc(x.options[0])} <small>— we made that one up. The other three really happened.</small>`;
+    body = `<div class="real">${lead}</div>
+      <div class="fact">${esc(x.fact)}</div>
+      ${hostHtml(esc(x.host))}
+      <div class="src">Saboot (source): ${x.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</div>`;
+  } else if (q.story) {
     const s = q.story;
     S.used.push(s);
     body = `<div class="real"><span class="stamp real">REAL NEWS</span> ${esc(s.headline)} <small>(${esc(s.state)}, ${s.year})</small></div>
@@ -256,7 +275,7 @@ async function rapidFire() {
   let left = T, idx = 0, hits = 0;
   const log = [];
   stage.innerHTML = `<section class="screen">
-    <div class="qhead"><span>Round 4 · Rapid Fire Bakwaas</span><span id="rfcount"></span></div>
+    <div class="qhead"><span>Round ${ROUNDS.length} · Rapid Fire Bakwaas</span><span id="rfcount"></span></div>
     <div class="rfclock" id="clock">${T}</div>
     <div class="lower3"><span class="kicker">SACH YA BAKWAAS?</span><div class="hl" id="rfhl"></div></div>
     <div class="opts rf"><button class="opt real" data-i="0">Sach ✔</button><button class="opt fake" data-i="1">Bakwaas ✘</button></div>
@@ -320,7 +339,8 @@ function results() {
     <p class="fine">${S.correct} right out of ${S.asked} · best streak ${S.best}${best ? ` · your best ever: ${Math.max(best, S.scores.me)}` : ''}</p>
     <div class="actions"><button class="cta" id="again">Play again (new headlines)</button><button class="cta alt" id="share">Challenge a friend</button></div>
     <div class="saboot"><h3>Saboot: every real story you saw</h3><ol>${uniq.map((s) => `<li>${esc(s.headline)} <small>(${esc(s.state)}, ${s.year})</small> — <a href="${s.source[1]}" target="_blank" rel="noopener">${esc(s.source[0])}</a></li>`).join('')}</ol>
-    <p class="fine">Headlines are paraphrased from the linked reports. Panellists and the host are fictional. BAKWAAS headlines were made up for the game.</p></div>
+    ${S.roasts.length ? `<h3>Saboot: the roasts</h3><ol>${S.roasts.map((x) => `<li><b>${esc(x.who)}</b>: ${esc(x.type === 'true' ? x.options[0] : `${x.options.slice(1).join('; ')}`)} — ${x.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</li>`).join('')}</ol>` : ''}
+    <p class="fine">Headlines are paraphrased from the linked reports. Panellists and the host are fictional. BAKWAAS headlines and the joke options in the roast round were made up for the game.</p></div>
   </section>`;
   $('#again').addEventListener('click', () => newGame(S.name));
   $('#share').addEventListener('click', async () => {
@@ -361,13 +381,14 @@ function intro() {
     <div class="desk">${PANEL.map((p) => `<div class="seat"><div class="who"><span class="face">${p.face}</span><div><div class="nm">${p.name}</div><div class="tg">${p.tag}</div></div></div><div class="say"><i>${esc(p.think[0])}</i></div></div>`).join('')}<div class="seat me"><div class="who"><span class="face">🫵</span><div><div class="nm">You</div><div class="tg">The nation's hope</div></div></div></div></div>
     <div class="rules">
       <div><b>1 · Sach Ya Bakwaas?</b><small>Real headline or one our writers made up?</small></div>
-      <div><b>2 · Khabar Poori Karo</b><small>Fill in the missing word of a real headline.</small></div>
-      <div><b>3 · Kahaan Pe Hua?</b><small>Guess which state it happened in.</small></div>
-      <div><b>4 · Rapid Fire</b><small>40 seconds of real-or-bakwaas.</small></div>
+      <div><b>2 · Sahi Kaun? Galat Kaun?</b><small>Netas, filmstars &amp; world news: spot the true one, or the fake one.</small></div>
+      <div><b>3 · Khabar Poori Karo</b><small>Fill in the missing word of a real headline.</small></div>
+      <div><b>4 · Kahaan Pe Hua?</b><small>Guess which state it happened in.</small></div>
+      <div><b>5 · Rapid Fire</b><small>40 seconds of real-or-bakwaas.</small></div>
     </div>
     <p class="fine">+10 per right answer · +5 if you answer in under 10 seconds · +10 for every 3 in a row · two lifelines per game</p>
     <form class="join" id="join"><input id="name" maxlength="18" placeholder="Your name" autocomplete="nickname" value="${esc(store.get('bb-name') || '')}" /><button class="cta" type="submit">Start the show</button></form>
-    <p class="fine">${STORIES.length} real stories, every one linked to the news report it came from.${best ? ` Your best score: ${best}.` : ''}</p>
+    <p class="fine">${STORIES.length} real headlines and ${ROASTS.length} celebrity roasts, every fact linked to the news report it came from.${best ? ` Your best score: ${best}.` : ''}</p>
   </section>`;
   $('#join').addEventListener('submit', (e) => {
     e.preventDefault();

@@ -182,3 +182,9 @@ a { color: var(--yellow); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
   .ticker p { padding-left: 0; }
 }
+
+/* Roast round: long multiple-choice options and the "who" tag */
+.lower3 .hl .who { display: block; font: 400 14px Anton, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 2px; }
+.opts.long { grid-template-columns: 1fr; }
+.opts.long .opt { font-size: 16px; font-weight: 600; }
+.saboot h3 + ol + h3, .saboot ol + h3 { margin-top: 16px; }

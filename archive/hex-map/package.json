@@ -1,0 +1,26 @@
+{
+  "name": "us-hex-map",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5414 --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --port 5414 --host 127.0.0.1",
+    "data:fetch": "node tools/fetch-data.mjs",
+    "data:build": "node tools/build-map.mjs",
+    "data:fetch:india": "node tools/fetch-india.mjs",
+    "data:build:india": "node tools/build-india.mjs && node tools/build-es.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "geotiff": "2.1.3",
+    "pngjs": "7.0.0",
+    "shapefile": "0.6.6",
+    "topojson-client": "3.1.0",
+    "us-atlas": "3.0.1",
+    "vite": "8.3.5"
+  },
+  "license": "MIT"
+}

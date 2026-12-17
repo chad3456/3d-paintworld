@@ -3,10 +3,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/map/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ],
   "redirects": [
-    { "source": "/:old(homeward|kokeshi|ramayana|portfolio)/:path*", "destination": "/", "permanent": false }
+    { "source": "/quiz", "destination": "/", "permanent": false },
+    { "source": "/quiz/:path*", "destination": "/", "permanent": false },
+    { "source": "/:old(homeward|kokeshi|ramayana|portfolio|map)/:path*", "destination": "/", "permanent": false }
   ]
 }

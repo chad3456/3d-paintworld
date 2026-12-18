@@ -130,7 +130,8 @@ function roundIntro(r) {
 function build(r, item) {
   if (r.key === 'rf') {
     const real = item.kind === 'real';
-    return { kicker: 'SACH YA BAKWAAS?', hl: esc(real ? item.s.headline : item.f.headline), options: ['Sach hai (real)', 'Bakwaas (made up)'], answer: real ? 0 : 1, binary: true, story: real ? item.s : null, fake: real ? null : item.f };
+    const it = real ? item.s : item.f;
+    return { kicker: 'SACH YA BAKWAAS? · Real news or made up?', hl: `<span class="who">${esc(it.cat)}</span><span class="tease">${esc(it.tease)}</span><span class="headline">“${esc(it.headline)}”</span>`, options: ['Sach hai (real)', 'Bakwaas (made up)'], answer: real ? 0 : 1, binary: true, story: real ? item.s : null, fake: real ? null : item.f };
   }
   if (r.key === 'roast') {
     const opts = shuffle(item.options);

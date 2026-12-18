@@ -4,7 +4,7 @@ A comedy quiz show built on India's weirdest **real** news headlines. You play a
 
 The game has six rounds:
 
-1. **Sach Ya Bakwaas?** Real headline or made up?
+1. **Sach Ya Bakwaas?** A pun category and a joke-first setup, then the headline as the punchline. Real or made up?
 2. **Sahi Kaun? Galat Kaun?** A board of pun categories that never mean what they say ("Gulf War" is about a map, "Bathroom Fittings" is about Elon Musk). Behind each tile is a four-option roast of a neta, filmstar or billionaire: find the one that really happened, or the one we made up. Picking our funniest fake earns +5 "for the bit", and the host hands out or takes away points on a whim.
 3. **Khabar Poori Karo:** fill in the missing word.
 4. **Kahaan Pe Hua?** Guess the state.

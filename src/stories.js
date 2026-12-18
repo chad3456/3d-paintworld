@@ -3,6 +3,7 @@
 export const STORIES = [
   {
     id: 'reservoir', state: 'Chhattisgarh', year: 2023,
+    cat: "Deep Dive", tease: "Every Indian has dropped a phone. Most of us cried, bought a cover, moved on. One government officer had a different level of commitment.",
     headline: 'Chhattisgarh official drains a reservoir to fish out the phone he dropped while taking a selfie',
     fill: { text: 'Chhattisgarh food inspector has a reservoir pumped out to recover his ___', options: ['phone', 'wedding ring', 'government file', 'dentures'] },
     fact: 'Diesel pumps ran for days and lakhs of litres were drained. The phone was found, but it no longer worked, and the officer was suspended.',
@@ -11,6 +12,7 @@ export const STORIES = [
   },
   {
     id: 'toll', state: 'Gujarat', year: 2023,
+    cat: "Discount Sale", tease: "Indians will drive 5 km extra to save ₹10. Somebody in Gujarat built an entire business model on this.",
     headline: 'Fake toll booth bypassing a real one on a Gujarat highway ran for about 18 months, police say',
     fill: { text: 'Morbi gang ran a fake ___ that charged motorists less than the official one', options: ['toll plaza', 'petrol pump', 'RTO office', 'airport'] },
     fact: 'Traffic was routed through the land of a shut ceramic factory to skip the official Vaghasiya toll plaza. Five people were booked.',
@@ -19,6 +21,7 @@ export const STORIES = [
   },
   {
     id: 'court', state: 'Gujarat', year: 2024,
+    cat: "Order Order", tease: "The Indian judiciary has crores of pending cases. One man in Gujarat decided to help. Nobody asked him to.",
     headline: 'Gujarat man ran a fake arbitration "tribunal" and passed orders as a judge since 2019',
     fill: { text: 'Ahmedabad police arrest a man who posed as a judge and ran a fake ___ for years', options: ['court', 'IPL team', 'embassy', 'university'] },
     fact: 'Accomplices posed as court staff and lawyers. It unravelled when a real court registrar spotted that the order was fake.',
@@ -27,6 +30,7 @@ export const STORIES = [
   },
   {
     id: 'sbi', state: 'Chhattisgarh', year: 2024,
+    cat: "Branch Manager", tease: "Opening a bank account in India takes three IDs, two photos and one afternoon of your life. Opening a bank, apparently, is easier.",
     headline: 'Fake SBI branch opens in a Chhattisgarh village, complete with furniture, counters and hired staff',
     fill: { text: 'A fake ___ branch opened in a Chhattisgarh village; even the staff it hired thought it was real', options: ['SBI', 'Swiss Bank', 'Reserve Bank of Mars', 'Post Office'] },
     fact: 'Recruits had been interviewed and charged for the "jobs". A manager from a real branch nearby got suspicious and it was shut down.',
@@ -35,6 +39,7 @@ export const STORIES = [
   },
   {
     id: 'bridge', state: 'Bihar', year: 2022,
+    cat: "Heavy Lifting", tease: "Most thieves in India steal phones, bikes or chappals from temples. Some people dream bigger. Sixty feet bigger.",
     headline: 'Thieves posing as government officials steal a 60-foot iron bridge in Bihar',
     fill: { text: 'Thieves posing as irrigation officials dismantle and steal a 60-foot iron ___ in Rohtas', options: ['bridge', 'train', 'water tank', 'statue'] },
     fact: 'They used gas cutters and an earthmover over three days. Villagers thought it was official work. Eight people were later arrested, including a department officer.',
@@ -43,6 +48,7 @@ export const STORIES = [
   },
   {
     id: 'ganja', state: 'Uttar Pradesh', year: 2022,
+    cat: "High Court", tease: "When police evidence goes missing in India, there is a usual suspect. The suspect has four legs and a tail.",
     headline: 'Mathura police tell court that rats ate over 500 kg of seized ganja',
     fill: { text: 'Mathura police told a court that ___ ate over 500 kg of seized ganja', options: ['rats', 'monkeys', 'termites', 'a goat'] },
     fact: 'The court asked for proof. A senior officer later said the stock was actually spoiled by rain and floods.',
@@ -51,6 +57,7 @@ export const STORIES = [
   },
   {
     id: 'liquor', state: 'Bihar', year: 2017,
+    cat: "Dry Day", tease: "Bihar banned alcohol in 2016. Everyone in the state followed the law. Well, almost everyone.",
     headline: 'Rats drank seized liquor in dry Bihar, police officials claim',
     fill: { text: 'In dry Bihar, officials claimed rats had drunk ___ of seized liquor', options: ['9 lakh litres', 'two bottles', 'one peg each', 'all of Goa'] },
     fact: 'Police headquarters disputed the claim and ordered a probe.',
@@ -59,6 +66,7 @@ export const STORIES = [
   },
   {
     id: 'flood', state: 'Bihar', year: 2017,
+    cat: "Dam It", tease: "When an Indian minister has to explain a disaster, he has many options: climate change, the previous government, foreign hands. This one went smaller.",
     headline: 'Bihar minister blames rats for floods: they weakened the embankments',
     fill: { text: 'Bihar\'s water resources minister blamed ___ for the embankment breaches behind the floods', options: ['rats', 'the moon', 'Nepal\'s weather app', 'monsoon ka mood'] },
     fact: 'Same year as the liquor-drinking rats. The opposition called it an excuse.',
@@ -67,6 +75,7 @@ export const STORIES = [
   },
   {
     id: 'maths', state: 'Uttar Pradesh', year: 2015,
+    cat: "Rishta Exam", tease: "Indian weddings test the groom's salary, height, horoscope and family. One bride added a new paper to the syllabus.",
     headline: 'Bride calls off wedding after groom fails a simple maths question',
     fill: { text: 'UP bride walks out of her wedding after the groom says 15 + 6 = ___', options: ['17', '22', '156', 'Ask my mummy'] },
     fact: 'It happened in a village near Kanpur. She said she would not marry a man who could not add.',
@@ -75,6 +84,7 @@ export const STORIES = [
   },
   {
     id: 'tomato', state: 'Uttar Pradesh', year: 2023,
+    cat: "Red Alert", tease: "In 2023 tomatoes cost more than petrol in parts of India. People started treating them like gold. One vendor took it literally.",
     headline: 'Varanasi vegetable seller hires bouncers to guard his tomatoes',
     fill: { text: 'With tomatoes at ₹150 a kilo, a Varanasi vegetable stall hired ___ to guard them', options: ['bouncers', 'a German Shepherd', 'NSG commandos', 'a pandit'] },
     fact: 'It was a protest stunt about prices by a local political worker. Police later booked those involved.',
@@ -83,6 +93,7 @@ export const STORIES = [
   },
   {
     id: 'g20', state: 'Haryana', year: 2023,
+    cat: "Green Card", tease: "Gurugram, 2023. The city was decorated for world leaders. One resident decided the decorations would look better at home.",
     headline: 'Man in a luxury SUV caught stealing G20 flower pots in Gurugram',
     fill: { text: 'Gurugram man arrested after a video shows him loading ___ meant for the G20 into his SUV', options: ['flower pots', 'traffic cones', 'street lights', 'delegates'] },
     fact: 'The pots were part of the city\'s beautification for G20 meetings. Police recovered the pots and seized the car.',
@@ -91,6 +102,7 @@ export const STORIES = [
   },
   {
     id: 'horse', state: 'Telangana', year: 2024,
+    cat: "Horsepower", tease: "Petrol pumps run dry, the city panics, apps go slow. But a hungry Hyderabadi's biryani must reach on time. Somebody found a solution older than the engine.",
     headline: 'Zomato delivery agent rides a horse in Hyderabad during a fuel shortage',
     fill: { text: 'With petrol pumps dry, a Hyderabad Zomato rider delivered food on a ___', options: ['horse', 'camel', 'elephant', 'skateboard'] },
     fact: 'Truckers\' protests had emptied pumps; he said he had queued three hours for petrol first.',
@@ -99,6 +111,7 @@ export const STORIES = [
   },
   {
     id: 'thana', state: 'Bihar', year: 2022,
+    cat: "Police Raj", tease: "Indians spend their lives avoiding the police station. In Bihar, a gang decided the police station was a business opportunity.",
     headline: 'Gang ran a fake police station out of a guest house in Bihar for eight months',
     fill: { text: 'A gang in Banka ran a fake ___ just 500 metres from the real one', options: ['police station', 'cricket academy', 'passport office', 'zoo'] },
     fact: 'Members wore uniforms and collected money from locals. The real station\'s officer spotted them in a market.',
@@ -107,6 +120,7 @@ export const STORIES = [
   },
   {
     id: 'vaccine', state: 'Bihar', year: 2021,
+    cat: "Star Cast", tease: "India ran the world's biggest vaccine drive. The data entry team in one Bihar district had a very glamorous day.",
     headline: 'PM Modi, Amit Shah and Priyanka Chopra show up on a Bihar Covid vaccination list',
     fill: { text: 'Names of PM Modi and ___ appeared in Covid vaccination records at a centre in Bihar\'s Arwal', options: ['Priyanka Chopra', 'Tom Cruise', 'Chhota Bheem', 'Shaktimaan'] },
     fact: 'It was data-entry fraud. Two operators were sacked and FIRs were filed.',
@@ -115,6 +129,7 @@ export const STORIES = [
   },
   {
     id: 'pigeon', state: 'Punjab', year: 2015,
+    cat: "Spy Kids", tease: "India–Pakistan tension has seen wars, cricket matches and diplomatic walkouts. And then there's this suspect.",
     headline: 'Pigeon "detained" near the Pakistan border as a suspected spy after Urdu writing is found on it',
     fill: { text: 'Police near Pathankot kept a ___ in custody as a suspected spy', options: ['pigeon', 'parrot', 'paper kite', 'crow in sunglasses'] },
     fact: 'It landed in a border village with an address in Urdu on its wings. It happened again with another pigeon in 2016.',
@@ -123,6 +138,7 @@ export const STORIES = [
   },
   {
     id: 'coins', state: 'Tamil Nadu', year: 2022,
+    cat: "Change Management", tease: "Every Indian shopkeeper has said \"chutta nahi hai\". One man in Tamil Nadu made a showroom regret that line forever.",
     headline: 'Man buys a ₹2.6 lakh motorcycle entirely in one-rupee coins',
     fill: { text: 'Salem man pays for his ₹2.6 lakh dream bike entirely in ___', options: ['₹1 coins', 'cheques', 'gold biscuits', 'UPI from 40 phones'] },
     fact: 'He saved for about three years. Showroom staff took around ten hours to count it.',
@@ -131,6 +147,7 @@ export const STORIES = [
   },
   {
     id: 'office', state: 'Gujarat', year: 2023,
+    cat: "Sarkari Naukri", tease: "Everyone in India wants a government job. One man in Gujarat skipped the exam and just made his own government.",
     headline: 'Man sets up a fake government office in Gujarat and collects over ₹4 crore in grants',
     fill: { text: 'Conman ran a fake ___ department office in Chhota Udepur and drew ₹4 crore of real grants', options: ['irrigation', 'space research', 'tourism', 'ministry of naps'] },
     fact: 'He posed as an executive engineer and got funds sanctioned for 93 works. A clerk\'s complaint brought it down.',
@@ -139,6 +156,7 @@ export const STORIES = [
   },
   {
     id: 'qr', state: 'Karnataka', year: 2024,
+    cat: "Tap and Go", tease: "Bengaluru autos are famous for refusing rides, not using meters, and saying \"₹50 extra\". One driver is upgrading the experience.",
     headline: 'Bengaluru auto driver takes fares with a UPI QR code on his smartwatch',
     fill: { text: 'A Bengaluru auto driver collects fares with a QR code shown on his ___', options: ['smartwatch', 'forehead', 'sunglasses', 'meter (which never runs)'] },
     fact: 'The photo went viral as a "Peak Bengaluru" moment, and a Union minister shared it.',
@@ -147,6 +165,7 @@ export const STORIES = [
   },
   {
     id: 'laptop', state: 'Karnataka', year: 2023,
+    cat: "Deadline", tease: "Bengaluru traffic is so slow that people have started using it productively. Some people a little too productively.",
     headline: 'Bengaluru woman spotted working on her laptop while riding pillion through traffic',
     fill: { text: '"Peak Bengaluru": woman photographed working on her laptop on the back of a ___', options: ['Rapido bike taxi', 'camel', 'BMTC bus roof', 'treadmill'] },
     fact: 'The photo from the Outer Ring Road went viral, along with a lot of debate about work culture and helmets.',
@@ -155,6 +174,7 @@ export const STORIES = [
   },
   {
     id: 'dozer', state: 'Uttar Pradesh', year: 2025,
+    cat: "Grand Entry", tease: "In UP, the bulldozer has become a political symbol. One couple turned it into a wedding accessory.",
     headline: 'Jhansi couple leave their wedding on decorated bulldozers instead of a car',
     fill: { text: 'Jhansi bride\'s vidaai goes viral because it happened on decorated ___', options: ['bulldozers', 'hot-air balloons', 'elephants', 'e-rickshaws'] },
     fact: 'The groom said they did it because "the bulldozer is very popular in Uttar Pradesh".',
@@ -165,14 +185,14 @@ export const STORIES = [
 
 // Made-up headlines for the "real or bakwaas?" rounds. Always revealed as fiction.
 export const FAKES = [
-  { headline: 'Pune housing society fines residents for pressure-cooker whistles after 10 pm', host: 'Bakwaas! Although if any society would do it… we are not naming names, Pune.' },
-  { headline: 'Delhi Metro to add a separate coach for uncles who explain politics, to reduce crowding', host: 'Bakwaas! The uncles would never agree to sit in just one coach.' },
-  { headline: 'Kota coaching centre launches an IIT-JEE batch for three-year-olds, "pre-nursery toppers" guaranteed', host: 'Bakwaas! For now. Give it one more admission season.' },
-  { headline: 'Chandigarh police post laughing-yoga instructors at traffic signals to cut honking', host: 'Bakwaas! The honking would just get a laugh track.' },
-  { headline: 'Bengaluru startup raises ₹40 crore to send traffic updates by bullock cart', host: 'Bakwaas! Bullock carts would actually move faster than the traffic.' },
-  { headline: 'Indian Railways to issue "no-snoring" certificates before allotting sleeper-class berths', host: 'Bakwaas! Imagine the Tatkal queue for that certificate.' },
-  { headline: 'Mumbai civic body trials filling potholes with leftover vada pav, calls it "edible infrastructure"', host: 'Bakwaas! The potholes would eat the vada pav and ask for chutney.' },
-  { headline: 'Hyderabad biryani shop gets an ISO certificate for "emotional damage" after running out of raita', host: 'Bakwaas! Running out of raita is a crime, not a certificate.' },
+  { cat: "Society Rules", tease: "Pune's housing societies have rules for parking, pets, guests and the colour of your curtains. Are they finally going after the kitchen?", headline: 'Pune housing society fines residents for pressure-cooker whistles after 10 pm', host: 'Bakwaas! Although if any society would do it… we are not naming names, Pune.' },
+  { cat: "Mind The Gap", tease: "The Delhi Metro already has a ladies' coach. Is it about to get another very specific coach?", headline: 'Delhi Metro to add a separate coach for uncles who explain politics, to reduce crowding', host: 'Bakwaas! The uncles would never agree to sit in just one coach.' },
+  { cat: "Early Bird", tease: "Kota coaching starts in class 8. Then class 6. Where does it end?", headline: 'Kota coaching centre launches an IIT-JEE batch for three-year-olds, "pre-nursery toppers" guaranteed', host: 'Bakwaas! For now. Give it one more admission season.' },
+  { cat: "Ha Ha Hold", tease: "Chandigarh drivers honk at red lights, green lights and sometimes at nothing. Have the police found a new weapon?", headline: 'Chandigarh police post laughing-yoga instructors at traffic signals to cut honking', host: 'Bakwaas! The honking would just get a laugh track.' },
+  { cat: "Seed Round", tease: "Bengaluru will fund any startup with \"AI\" in the deck. Is this one a step too far, or a step backwards?", headline: 'Bengaluru startup raises ₹40 crore to send traffic updates by bullock cart', host: 'Bakwaas! Bullock carts would actually move faster than the traffic.' },
+  { cat: "Berth Control", tease: "Every sleeper-class passenger has met The Snorer. Is Indian Railways finally doing something about it?", headline: 'Indian Railways to issue "no-snoring" certificates before allotting sleeper-class berths', host: 'Bakwaas! Imagine the Tatkal queue for that certificate.' },
+  { cat: "Street Food", tease: "Mumbai's potholes are so famous they need their own Instagram page. Has the BMC found a delicious fix?", headline: 'Mumbai civic body trials filling potholes with leftover vada pav, calls it "edible infrastructure"', host: 'Bakwaas! The potholes would eat the vada pav and ask for chutney.' },
+  { cat: "Raita Riot", tease: "In Hyderabad, biryani without raita is considered a human-rights issue. Has someone finally been held responsible?", headline: 'Hyderabad biryani shop gets an ISO certificate for "emotional damage" after running out of raita', host: 'Bakwaas! Running out of raita is a crime, not a certificate.' },
 ];
 
 export const STATES = ['Uttar Pradesh', 'Bihar', 'Gujarat', 'Chhattisgarh', 'Haryana', 'Telangana', 'Punjab', 'Tamil Nadu', 'Karnataka', 'Maharashtra', 'Rajasthan', 'Madhya Pradesh', 'Kerala', 'West Bengal', 'Odisha', 'Jharkhand', 'Assam'];

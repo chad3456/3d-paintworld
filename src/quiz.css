@@ -203,3 +203,7 @@ a { color: var(--yellow); }
 @keyframes clueIn { from { opacity: 0; transform: translateX(-12px); } }
 .seat .plus.whim { top: 6px; bottom: auto; padding: 0 6px; border-radius: 6px; background: var(--pink); color: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .lower3 .hl .clue { animation: none; } }
+
+/* Round 1: setup line, then the headline as the punchline */
+.lower3 .hl .tease { display: block; font-size: 0.72em; font-weight: 600; color: #4a3d63; margin-bottom: 8px; }
+.lower3 .hl .headline { display: block; }

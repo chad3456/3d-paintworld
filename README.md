@@ -2,13 +2,16 @@
 
 A comedy quiz show built on India's weirdest **real** news headlines. You play against a fictional panel of three comics (Pinky Aunty, Startup Sid and Tauji) and a wisecracking host.
 
-The game has five rounds:
+The game has six rounds:
 
 1. **Sach Ya Bakwaas?** Real headline or made up?
-2. **Sahi Kaun? Galat Kaun?** Four-option roasts of netas, filmstars, billionaires and world news. Some ask which option really happened, others which one we made up.
+2. **Sahi Kaun? Galat Kaun?** A board of pun categories that never mean what they say ("Gulf War" is about a map, "Bathroom Fittings" is about Elon Musk). Behind each tile is a four-option roast of a neta, filmstar or billionaire: find the one that really happened, or the one we made up. Picking our funniest fake earns +5 "for the bit", and the host hands out or takes away points on a whim.
 3. **Khabar Poori Karo:** fill in the missing word.
 4. **Kahaan Pe Hua?** Guess the state.
 5. **Rapid Fire:** 40 seconds of real or made up.
+6. **Pehchaan Kaun?** Bet some of your points, then guess the famous person from clues that get easier one at a time. Earlier guesses earn more.
+
+Questions are written so the joke starts in the question itself: the category title misleads, the setup roasts the person, and the reveal carries the fact and the punchline.
 
 Every real story links to the news report it came from. Made-up headlines are always stamped **BAKWAAS** when revealed.
 
@@ -41,7 +44,7 @@ To add a story, add an entry to `STORIES` in `src/stories.js` with these fields:
 - host joke
 - source link
 
-To add a roast, add an entry to `ROASTS` in `src/roasts.js`. For `type: 'true'`, put the one real fact first and three jokes after it. For `type: 'false'`, put the made-up option first and three real facts after it. Every real fact needs a link in `src`. Keep the jokes absurd enough that nobody could mistake them for news.
+To add a roast, add an entry to `ROASTS` in `src/roasts.js` with a pun `cat`, a one-line `twist`, and a `prompt` that already has a joke in it. For `type: 'true'`, put the one real fact first and three jokes after it. For `type: 'false'`, put the made-up option first and three real facts after it. Every real fact needs a link in `src`. Keep the jokes absurd enough that nobody could mistake them for news. `funny` marks the funniest fake. Finale clue sets live in `PEHCHAAN`, and the host's random point awards in `WHIMS`.
 
 ## Archive
 

@@ -1,5 +1,5 @@
 import { STORIES, FAKES, STATES, PANEL } from './stories.js';
-import { ROASTS, ROAST_ASK } from './roasts.js';
+import { ROASTS, ROAST_ASK, PEHCHAAN, WHIMS } from './roasts.js';
 
 // ---------- helpers ----------
 const $ = (s, el = document) => el.querySelector(s);
@@ -59,27 +59,28 @@ const HOST_LINES = {
 
 const ROUNDS = [
   { key: 'rf', no: 1, title: 'Sach Ya Bakwaas?', blurb: 'One headline. Did it really happen in India, or did our writers make it up? Choose wisely. Both options are believable.' },
-  { key: 'roast', no: 2, title: 'Sahi Kaun? Galat Kaun?', blurb: 'Netas, filmstars, billionaires and world news. Four options: sometimes you pick the one that really happened, sometimes the one we made up. Read the question twice. The truth is sillier than the jokes.' },
+  { key: 'roast', no: 2, title: 'Sahi Kaun? Galat Kaun?', blurb: 'Pick a category off the board. Warning: no category is about what it says. Behind each one, a neta, a filmstar or a billionaire, and four options. Sometimes you find the one that really happened, sometimes the one we made up. Pick our funniest fake and the host may pay you for the bit.' },
   { key: 'fill', no: 3, title: 'Khabar Poori Karo', blurb: 'Real headline, one word missing. Fill the blank. Every option sounds wrong, because this is India.' },
   { key: 'state', no: 4, title: 'Kahaan Pe Hua?', blurb: 'Here\'s the headline. Name the state. No, "obviously Bihar" is not always correct.' },
   { key: 'rapid', no: 5, title: 'Rapid Fire Bakwaas', blurb: '40 seconds. Real or bakwaas? As many as you can. +5 each. Think fast, forward later.' },
+  { key: 'final', no: 6, title: 'Pehchaan Kaun?', blurb: 'The finale. First, bet some of your points. Then guess the famous person from clues that get easier one at a time. Guess early for more. Guess wrong and the bet is gone.' },
 ];
 
 function newGame(name) {
   const real = shuffle(STORIES);
   const fakes = shuffle(FAKES);
   const rf = shuffle([...real.splice(0, 3).map((s) => ({ kind: 'real', s })), ...fakes.splice(0, 2).map((f) => ({ kind: 'fake', f }))]);
-  const fill = real.splice(0, 4);
+  const fill = real.splice(0, 3);
   // State round: pick stories with different states so the answers don't repeat.
   const state = [];
-  for (const s of [...real]) if (state.length < 3 && !state.some((x) => x.state === s.state)) { state.push(s); real.splice(real.indexOf(s), 1); }
+  for (const s of [...real]) if (state.length < 2 && !state.some((x) => x.state === s.state)) { state.push(s); real.splice(real.indexOf(s), 1); }
   // Roast round: mix "which is true?" and "which is made up?" questions.
   const rs = shuffle(ROASTS);
-  const roast = shuffle([...rs.filter((x) => x.type === 'true').slice(0, 3), ...rs.filter((x) => x.type === 'false').slice(0, 2)]);
+  const roast = shuffle([...rs.filter((x) => x.type === 'true').slice(0, 4), ...rs.filter((x) => x.type === 'false').slice(0, 2)]);
   const rapid = shuffle([...real.map((s) => ({ kind: 'real', s })), ...fakes.map((f) => ({ kind: 'fake', f }))]);
   S = {
     name: name || 'You', scores: { me: 0, pinky: 0, sid: 0, tauji: 0 }, streak: 0, best: 0, correct: 0, asked: 0,
-    life: { forward: true, tauji: true }, used: [], roasts: [], plan: { rf, roast, fill, state, rapid },
+    life: { forward: true, tauji: true }, used: [], roasts: [], plan: { rf, roast, fill, state, rapid, final: pick(PEHCHAAN) },
   };
   strip();
   run();
@@ -88,7 +89,14 @@ function newGame(name) {
 async function run() {
   for (const r of ROUNDS) {
     await roundCard(r);
-    if (r.key === 'rapid') { await rapidFire(); continue; }
+    if (r.key === 'rapid') { await rapidFire(r); continue; }
+    if (r.key === 'final') { await finale(r); continue; }
+    if (r.key === 'roast') {
+      const left = [...S.plan.roast];
+      const n = left.length - 1;
+      for (let k = 0; k < n; k++) { const it = await board(r, left, k, n); left.splice(left.indexOf(it), 1); await question(r, it, k, n); }
+      continue;
+    }
     const list = S.plan[r.key];
     for (let k = 0; k < list.length; k++) await question(r, list[k], k, list.length);
   }
@@ -115,7 +123,7 @@ function roundCard(r) {
 function roundIntro(r) {
   const leader = Object.entries(S.scores).sort((a, b) => b[1] - a[1])[0];
   const lead = leader[1] === 0 ? 'Nobody has scored yet. Just like my career.' : leader[0] === 'me' ? `<b>${esc(S.name)}</b> is leading. The panel is pretending not to care.` : `<b>${PANEL.find((p) => p.id === leader[0]).name}</b> is leading. ${esc(S.name)}, please do something.`;
-  return { rf: `Welcome to <b>Breaking Bakwaas</b>, the only quiz where the news is weirder than the jokes. ${lead}`, roast: `${lead} Now we roast the famous. Every "real" option is real and sourced, so if you're offended, take it up with the news.`, fill: lead, state: `${lead} Geography time. Your school teacher is watching.`, rapid: `${lead} Final round. Points double the stress, not the score.` }[r.key];
+  return { rf: `Welcome to <b>Breaking Bakwaas</b>, the only quiz where the news is weirder than the jokes. ${lead}`, roast: `${lead} Now we roast the famous. Every "real" option is real and sourced, so if you're offended, please take it up with the news.`, final: `${lead} Last round. Time to bet. Remember: in India, the house always wins, and tonight I am the house.`, fill: lead, state: `${lead} Geography time. Your school teacher is watching.`, rapid: `${lead} Final round. Points double the stress, not the score.` }[r.key];
 }
 
 // ---------- a question ----------
@@ -126,7 +134,7 @@ function build(r, item) {
   }
   if (r.key === 'roast') {
     const opts = shuffle(item.options);
-    return { kicker: ROAST_ASK[item.type], hl: `<span class="who">${esc(item.who)}</span>${esc(item.prompt)}`, options: opts, answer: opts.indexOf(item.options[0]), roast: item, long: true };
+    return { kicker: ROAST_ASK[item.type], hl: `<span class="who">${esc(item.cat)} · <i>${esc(item.twist)}</i></span>${esc(item.prompt)}`, options: opts, answer: opts.indexOf(item.options[0]), funny: item.funny === undefined ? -1 : opts.indexOf(item.options[item.funny]), roast: item, long: true };
   }
   if (r.key === 'fill') {
     const opts = shuffle(item.fill.options);
@@ -210,6 +218,8 @@ async function question(r, item, k, n) {
     S.best = Math.max(S.best, S.streak);
     if (S.streak % 3 === 0) gained += 10;
   } else S.streak = 0;
+  const forTheBit = !ok && mine >= 0 && mine === q.funny;
+  if (forTheBit) gained += 5;
   S.scores.me += gained;
   if (mine >= 0) stage.querySelector(`.opt[data-i="${mine}"]`).classList.add('mine');
   stage.querySelector(`.opt[data-i="${q.answer}"]`).classList.add('right');
@@ -232,6 +242,18 @@ async function question(r, item, k, n) {
     seat.querySelector('.say').innerHTML = `<span class="pick">${esc(q.options[g])}</span><br><i>${esc(pick(right ? p.right : p.wrong))}</i>`;
     if (pts) seat.insertAdjacentHTML('beforeend', `<span class="plus">+${pts}</span>`);
     seat.querySelector('.pts').textContent = S.scores[p.id];
+  }
+  // Sometimes the host hands out points for no good reason.
+  let whimLine = '';
+  if (q.roast && Math.random() < 0.55) {
+    const [amt, why] = pick(WHIMS);
+    const who = pick(['me', ...PANEL_IDS]);
+    S.scores[who] += Number(amt);
+    const seat = $(`.seat[data-id="${who}"]`);
+    seat.querySelector('.pts').textContent = S.scores[who];
+    seat.insertAdjacentHTML('beforeend', `<span class="plus whim">${amt}</span>`);
+    const nm = who === 'me' ? S.name : PANEL.find((p) => p.id === who).name;
+    whimLine = hostHtml(`<b>Host's whim:</b> ${amt} to <b>${esc(nm)}</b> ${esc(why)}. No, there is no appeal.`);
   }
   strip();
 
@@ -258,8 +280,9 @@ async function question(r, item, k, n) {
   } else {
     body = `<div class="real"><span class="stamp fake">BAKWAAS</span> We made this one up. It never happened… yet.</div>${hostHtml(esc(q.fake.host))}`;
   }
+  const bitNote = forTheBit ? ' <b>Wrong, but that was our funniest fake. +5 for committing to the bit.</b>' : '';
   const streakNote = ok && S.streak % 3 === 0 ? ` <b>Hat-trick! +10 bonus.</b>` : ok && secs < T / 2 ? ' <b>+5 for speed.</b>' : '';
-  $('#after').innerHTML = `<div class="reveal"><div class="verdict ${ok ? 'good' : 'bad'}">${ok ? 'SAHI JAWAB!' : mine < 0 ? 'TIME UP!' : 'GALAT JAWAB!'}</div>${hostHtml(`${esc(verdict)}${streakNote}`)}${body}<div class="next"><button class="cta alt" id="next">Next khabar ▸</button></div></div>`;
+  $('#after').innerHTML = `<div class="reveal"><div class="verdict ${ok ? 'good' : 'bad'}">${ok ? 'SAHI JAWAB!' : mine < 0 ? 'TIME UP!' : 'GALAT JAWAB!'}</div>${hostHtml(`${esc(verdict)}${streakNote}${bitNote}`)}${whimLine}${body}<div class="next"><button class="cta alt" id="next">Next khabar ▸</button></div></div>`;
   $('#after').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   await new Promise((res) => {
     $('#next').addEventListener('click', res, { once: true });
@@ -269,13 +292,13 @@ async function question(r, item, k, n) {
 }
 
 // ---------- rapid fire ----------
-async function rapidFire() {
+async function rapidFire(r) {
   const deck = S.plan.rapid;
   const T = 40;
   let left = T, idx = 0, hits = 0;
   const log = [];
   stage.innerHTML = `<section class="screen">
-    <div class="qhead"><span>Round ${ROUNDS.length} · Rapid Fire Bakwaas</span><span id="rfcount"></span></div>
+    <div class="qhead"><span>Round ${r.no} · Rapid Fire Bakwaas</span><span id="rfcount"></span></div>
     <div class="rfclock" id="clock">${T}</div>
     <div class="lower3"><span class="kicker">SACH YA BAKWAAS?</span><div class="hl" id="rfhl"></div></div>
     <div class="opts rf"><button class="opt real" data-i="0">Sach ✔</button><button class="opt fake" data-i="1">Bakwaas ✘</button></div>
@@ -316,8 +339,99 @@ async function rapidFire() {
     ${hostHtml(hits >= 7 ? 'Bas karo! Ye toh news anchor nikla.' : hits >= 4 ? 'Not bad! You could moderate a family WhatsApp group.' : 'Hmm. Please do not forward anything for the next 24 hours.')}
     <div class="desk">${panel.map(({ p, h, n }) => `<div class="seat"><div class="who"><span class="face">${p.face}</span><div class="nm">${p.name}</div></div><div class="say"><span class="pick">${h}/${n}</span> +${h * 5}</div></div>`).join('')}<div class="seat me"><div class="who"><span class="face">🫵</span><div class="nm">${esc(S.name)}</div></div><div class="say"><span class="pick">${hits}/${seen}</span> +${hits * 5}</div></div></div>
     <div class="reveal"><b>The answers</b>${log.map((l) => `<div class="fact">${l.ok ? '✔' : '✘'} <span class="stamp ${l.c.kind}">${l.c.kind === 'real' ? 'REAL' : 'BAKWAAS'}</span> ${esc(l.c.kind === 'real' ? l.c.s.headline : l.c.f.headline)}${l.c.kind === 'real' ? ` · <a href="${l.c.s.source[1]}" target="_blank" rel="noopener">${esc(l.c.s.source[0])}</a>` : ''}</div>`).join('') || '<div class="fact">You did not answer any. Bold strategy.</div>'}</div>
-    <div class="next"><button class="cta alt" id="next">See the final scores ▸</button></div>
+    <div class="next"><button class="cta alt" id="next">On to the finale ▸</button></div>
   </section>`;
+  await new Promise((res) => $('#next').addEventListener('click', res, { once: true }));
+}
+
+// ---------- the category board ----------
+function board(r, left, k, n) {
+  const all = S.plan.roast;
+  stage.innerHTML = `<section class="screen">
+    <div class="qhead"><span>Round ${r.no} · ${r.title}</span><span>Pick ${k + 1}/${n}</span></div>
+    ${hostHtml(k === 0 ? 'Pick a category. I promise you it is <b>not</b> about what it says.' : pick(['Pick again. Trust nothing.', 'Next category. Choose with your heart, not your brain. Your brain has let you down tonight.', 'Pick one. Every tile on this board is lying to you.']))}
+    <div class="board">${all.map((it, i) => `<button class="tile" data-i="${i}" ${left.includes(it) ? '' : 'disabled'}><span>${esc(it.cat)}</span></button>`).join('')}</div>
+    ${deskHtml()}
+  </section>`;
+  return new Promise((res) => {
+    stage.querySelectorAll('.tile:not([disabled])').forEach((b) => b.addEventListener('click', () => { sfx.tick(); res(all[+b.dataset.i]); }));
+    stage.querySelector('.tile:not([disabled])').focus();
+  });
+}
+
+// ---------- finale: wager, then Pehchaan Kaun? ----------
+async function finale(r) {
+  const P = S.plan.final;
+  const pot = Math.max(0, S.scores.me);
+  const steps = [0, Math.round(pot / 4), Math.round(pot / 2), pot].filter((v, i, a) => a.indexOf(v) === i);
+  stage.innerHTML = `<section class="screen">
+    <div class="qhead"><span>Round ${r.no} · ${r.title}</span><span>The bet</span></div>
+    ${hostHtml(`You have <b>${pot}</b> points. How many will you bet? Right answer: you win the bet <i>plus</i> clue points. Wrong answer: the bet is gone. ${pot === 0 ? 'You have nothing to bet. Freedom!' : ''}`)}
+    <div class="wager">${steps.map((v) => `<button class="cta ${v === pot && v ? '' : 'alt'}" data-v="${v}">${v === 0 ? 'Bet nothing (coward)' : v === pot ? `All in: ${v}` : `Bet ${v}`}</button>`).join('')}</div>
+    ${deskHtml()}
+  </section>`;
+  const bet = await new Promise((res) => stage.querySelectorAll('.wager button').forEach((b) => b.addEventListener('click', () => res(+b.dataset.v))));
+  // The panel bets too, in character.
+  const pBets = Object.fromEntries(PANEL.map((p) => [p.id, Math.round(Math.max(0, S.scores[p.id]) * (p.id === 'pinky' ? 1 : p.id === 'sid' ? 0.75 : 0.25))]));
+  sfx.sting();
+  const opts = shuffle(P.options);
+  const answer = opts.indexOf(P.options[0]);
+  const clueVal = [40, 30, 20, 10];
+  let shown = 1;
+  stage.innerHTML = `<section class="screen">
+    <div class="qhead"><span>Round ${r.no} · ${r.title}</span><span>Bet: ${bet}</span></div>
+    <div class="lower3"><span class="kicker">PEHCHAAN KAUN? · WHO AM I?</span><div class="hl" id="clues"></div></div>
+    <div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}" data-k="${'ABCD'[i]}">${esc(o)}</button>`).join('')}</div>
+    <div class="lifelines"><button class="life" id="more">🔍 Next clue (worth less)</button><span class="fine" id="worth"></span></div>
+    ${deskHtml()}
+    <div id="after"></div>
+  </section>`;
+  const paint = () => {
+    $('#clues').innerHTML = P.clues.slice(0, shown).map((c, i) => `<div class="clue"><b>${i + 1}.</b> ${esc(c)}</div>`).join('');
+    $('#worth').textContent = `Right now a correct answer is worth ${clueVal[shown - 1]} + your bet.`;
+    if (shown >= P.clues.length) $('#more').disabled = true;
+  };
+  paint();
+  $('#more').addEventListener('click', () => { if (shown < P.clues.length) { shown++; sfx.tick(); paint(); } });
+  const mine = await new Promise((res) => {
+    stage.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => res(+b.dataset.i)));
+    S.onKey = (e) => { const i = { a: 0, b: 1, c: 2, d: 3, 1: 0, 2: 1, 3: 2, 4: 3 }[e.key.toLowerCase()]; if (i !== undefined) res(i); };
+  });
+  S.onKey = null;
+  stage.querySelectorAll('.opt, #more').forEach((b) => { b.disabled = true; });
+  const ok = mine === answer;
+  S.asked++;
+  const delta = ok ? bet + clueVal[shown - 1] : -bet;
+  if (ok) S.correct++;
+  S.scores.me += delta;
+  stage.querySelector(`.opt[data-i="${answer}"]`).classList.add('right');
+  stage.querySelector(`.opt[data-i="${mine}"]`).classList.add('mine');
+  if (!ok) stage.querySelector(`.opt[data-i="${mine}"]`).classList.add('wrong');
+  ok ? sfx.right() : sfx.wrong();
+  const me = $('.seat[data-id="me"]');
+  me.classList.add(ok ? 'ok' : 'no');
+  me.querySelector('.say').innerHTML = `<span class="pick">${esc(opts[mine])}</span><br><i>after ${shown} clue${shown > 1 ? 's' : ''}</i>`;
+  me.insertAdjacentHTML('beforeend', `<span class="plus">${delta >= 0 ? '+' : ''}${delta}</span>`);
+  me.querySelector('.pts').textContent = S.scores.me;
+  for (const p of PANEL) {
+    await wait(300);
+    const at = 1 + Math.floor(Math.random() * 4);
+    const right = Math.random() < p.skill * (0.6 + at * 0.12);
+    const d = right ? pBets[p.id] + clueVal[at - 1] : -pBets[p.id];
+    S.scores[p.id] += d;
+    const seat = $(`.seat[data-id="${p.id}"]`);
+    seat.classList.add(right ? 'ok' : 'no');
+    seat.querySelector('.say').innerHTML = `<span class="pick">${esc(right ? P.options[0] : pick(P.options.slice(1)))}</span><br><i>bet ${pBets[p.id]}, after ${at} clue${at > 1 ? 's' : ''}</i>`;
+    seat.insertAdjacentHTML('beforeend', `<span class="plus">${d >= 0 ? '+' : ''}${d}</span>`);
+    seat.querySelector('.pts').textContent = S.scores[p.id];
+  }
+  strip();
+  $('#after').innerHTML = `<div class="reveal"><div class="verdict ${ok ? 'good' : 'bad'}">${ok ? 'PEHCHAAN LIYA!' : 'GALAT PEHCHAAN!'}</div>
+    ${hostHtml(`${ok ? `Correct after ${shown} clue${shown > 1 ? 's' : ''}! +${clueVal[shown - 1]} and your bet of ${bet}.` : `It was <b>${esc(P.options[0])}</b>. ${bet ? `Your ${bet} points have left the building.` : 'Luckily you bet nothing. Cowardice pays.'}`} ${esc(P.host)}`)}
+    <div class="fact">All four clues: ${P.clues.map((c) => esc(c)).join(' · ')}</div>
+    <div class="src">Saboot (source): ${P.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</div>
+    <div class="next"><button class="cta alt" id="next">See the final scores ▸</button></div></div>`;
+  $('#after').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   await new Promise((res) => $('#next').addEventListener('click', res, { once: true }));
 }
 
@@ -381,12 +495,13 @@ function intro() {
     <div class="desk">${PANEL.map((p) => `<div class="seat"><div class="who"><span class="face">${p.face}</span><div><div class="nm">${p.name}</div><div class="tg">${p.tag}</div></div></div><div class="say"><i>${esc(p.think[0])}</i></div></div>`).join('')}<div class="seat me"><div class="who"><span class="face">🫵</span><div><div class="nm">You</div><div class="tg">The nation's hope</div></div></div></div></div>
     <div class="rules">
       <div><b>1 · Sach Ya Bakwaas?</b><small>Real headline or one our writers made up?</small></div>
-      <div><b>2 · Sahi Kaun? Galat Kaun?</b><small>Netas, filmstars &amp; world news: spot the true one, or the fake one.</small></div>
+      <div><b>2 · Sahi Kaun? Galat Kaun?</b><small>A board of lying categories. Behind each: a neta, filmstar or billionaire. Spot the true one, or the fake one.</small></div>
       <div><b>3 · Khabar Poori Karo</b><small>Fill in the missing word of a real headline.</small></div>
       <div><b>4 · Kahaan Pe Hua?</b><small>Guess which state it happened in.</small></div>
       <div><b>5 · Rapid Fire</b><small>40 seconds of real-or-bakwaas.</small></div>
+      <div><b>6 · Pehchaan Kaun?</b><small>Bet your points, then guess who from clues that get easier.</small></div>
     </div>
-    <p class="fine">+10 per right answer · +5 if you answer in under 10 seconds · +10 for every 3 in a row · two lifelines per game</p>
+    <p class="fine">+10 per right answer · +5 if you answer in under 10 seconds · +10 for every 3 in a row · two lifelines · the host also gives and takes points on a whim</p>
     <form class="join" id="join"><input id="name" maxlength="18" placeholder="Your name" autocomplete="nickname" value="${esc(store.get('bb-name') || '')}" /><button class="cta" type="submit">Start the show</button></form>
     <p class="fine">${STORIES.length} real headlines and ${ROASTS.length} celebrity roasts, every fact linked to the news report it came from.${best ? ` Your best score: ${best}.` : ''}</p>
   </section>`;

@@ -9,8 +9,8 @@
 
 export const ROASTS = [
   {
-    id: 'bondi', cat: 'Duniya', who: 'Pam Bondi & the Epstein files', type: 'true',
-    prompt: 'February 2025: US Attorney General Pam Bondi was asked about the famous Epstein "client list". What actually happened next?',
+    id: 'bondi', cat: "Desk Job", twist: "Not about your 9-to-5. About the most famous desk in America.", who: 'Pam Bondi & the Epstein files', type: 'true',
+    prompt: "February 2025. America's Attorney General, Pam Bondi, goes on Fox News and is asked about Jeffrey Epstein's \"client list\" — a document the internet has hunted harder than your cousin hunts for a Netflix password. What did she say, and what happened next?", funny: 3,
     options: [
       'She said it was "sitting on my desk" — and in July her own Justice Department said there was no client list',
       'She released it as a 3-hour podcast with a Spotify exclusive deal',
@@ -22,8 +22,8 @@ export const ROASTS = [
     src: [['PBS NewsHour', 'https://www.pbs.org/newshour/politics/epstein-client-list-doesnt-exist-doj-says']],
   },
   {
-    id: 'epsteinlaw', cat: 'Duniya', who: 'Donald Trump', type: 'false',
-    prompt: 'Trump and the Epstein files, 2025. Three of these really happened. Which one is BAKWAAS?',
+    id: 'epsteinlaw', cat: "U-Turn Ahead", twist: "Traffic advisory. Not about Bengaluru roads.", who: 'Donald Trump', type: 'false',
+    prompt: "Donald Trump, a man who has never once changed his mind (source: Donald Trump), spent 2025 wrestling with the Epstein files. Three of these really happened. One was written by our interns after two Red Bulls. Spot the bakwaas.",
     options: [
       'He read every file live on Truth Social in a nine-hour stream, sponsored by a Bible',
       'He called the whole Epstein saga a "hoax"',
@@ -35,8 +35,8 @@ export const ROASTS = [
     src: [['Axios', 'https://www.axios.com/2025/11/20/trump-epstein-files-bill-signed']],
   },
   {
-    id: 'gulf', cat: 'Duniya', who: 'Donald Trump', type: 'false',
-    prompt: 'Trump\'s 2025 renaming spree. Which one is BAKWAAS?',
+    id: 'gulf', cat: "Gulf War", twist: "Relax, no tanks. Just one man, one map and one Sharpie.", who: 'Donald Trump', type: 'false',
+    prompt: "In early 2025 Trump discovered that when you're President, geography is basically a Google Doc with edit access. Three of these renames and their fallout are real. One is ours. Which one is bakwaas?",
     options: [
       'He renamed the Pacific Ocean "Lake Trump" and asked Google Maps to update it',
       'He renamed the Gulf of Mexico the "Gulf of America"',
@@ -48,8 +48,8 @@ export const ROASTS = [
     src: [['Axios', 'https://www.axios.com/2025/02/14/ap-trump-white-house-gulf-of-america']],
   },
   {
-    id: 'fries', cat: 'Duniya', who: 'Donald Trump', type: 'true',
-    prompt: 'October 2024: Donald Trump "worked a shift" at a McDonald\'s in Pennsylvania. What did he actually do?',
+    id: 'fries', cat: "Internship", twist: "The shortest work experience in history, and it still made the news.", who: 'Donald Trump', type: 'true',
+    prompt: "October 2024. A 78-year-old billionaire running for President decides the most relatable thing he can do is get a job. At McDonald's. For roughly the length of a Bollywood interval. What did his \"shift\" involve?", funny: 1,
     options: [
       'Made fries for about half an hour and took press questions through the drive-thru window',
       'Fired Ronald McDonald on live TV with "You\'re fired!"',
@@ -61,8 +61,8 @@ export const ROASTS = [
     src: [['ABC News / AP', 'https://abcnews.go.com/US/wireStory/trump-visit-mcdonalds-offers-evidence-harris-work-college-114965009']],
   },
   {
-    id: 'bible', cat: 'Duniya', who: 'Donald Trump', type: 'true',
-    prompt: 'In 2024 Trump promoted the "God Bless the USA Bible". What was the price?',
+    id: 'bible', cat: "Holy Shopping", twist: "The Good Book. Now with a price tag.", who: 'Donald Trump', type: 'true',
+    prompt: "Moses got the Ten Commandments for free, delivery included. In 2024 Trump promoted a Bible bundled with the US Constitution and the lyrics of a country song. How much did salvation cost?", funny: 3,
     options: [
       '$59.99, plus shipping',
       '$4.99, with a free MAGA cap',
@@ -74,8 +74,8 @@ export const ROASTS = [
     src: [['NPR', 'https://npr.org/2024/03/27/1241186975/donald-trump-bible-god-bless-usa']],
   },
   {
-    id: 'dogs', cat: 'Duniya', who: 'Donald Trump', type: 'true',
-    prompt: 'September 2024 presidential debate. Trump claimed migrants in Springfield, Ohio were eating…',
+    id: 'dogs', cat: "Pet Project", twist: "Not a startup idea. A presidential debate answer.", who: 'Donald Trump', type: 'true',
+    prompt: "September 2024. Live presidential debate, 67 million people watching, the future of the free world on the line. Trump uses his time to warn America that migrants in Springfield, Ohio are eating… what?", funny: 1,
     options: [
       '"The dogs… they\'re eating the cats… the pets of the people that live there"',
       'Garfield\'s lasagne, specifically',
@@ -87,8 +87,8 @@ export const ROASTS = [
     src: [['PolitiFact', 'https://politifact.com/factchecks/2024/sep/11/donald-trump/trump-repeats-baseless-claims-that-haitian-immigra/']],
   },
   {
-    id: 'rahulseats', cat: 'Netas', who: 'Rahul Gandhi & Congress', type: 'false',
-    prompt: 'Congress\'s Lok Sabha scorecard in the Rahul Gandhi era. Which one is BAKWAAS?',
+    id: 'rahulseats', cat: "Nervous Nineties", twist: "A cricket term. Also a political career.", who: 'Rahul Gandhi & Congress', type: 'false',
+    prompt: "Every family has that one cousin who says \"Is baar pakka top karunga.\" Indian politics has the Congress Lok Sabha scorecard under Rahul Gandhi. Three of these numbers are real. One is our bakwaas. Find it.",
     options: [
       '2024: Congress crossed 100 after a recount found one more seat inside Rahul\'s Bharat Jodo shoes',
       '2014: Congress won just 44 seats',
@@ -100,8 +100,8 @@ export const ROASTS = [
     src: [['Scroll', 'https://scroll.in/latest/1069792/rahul-gandhi-to-be-leader-of-opposition-in-lok-sabha-says-congress'], ['OneIndia (2014 & 2019 counts)', 'https://www.oneindia.com/india/the-reasons-behind-congress-missing-leader-of-opposition-post-in-2014-and-2019-3862459.html']],
   },
   {
-    id: 'hug', cat: 'Netas', who: 'Rahul Gandhi', type: 'true',
-    prompt: 'No-confidence debate in the Lok Sabha, July 2018. Rahul Gandhi ends his speech by…',
+    id: 'hug', cat: "Jaadu Ki Jhappi", twist: "Munna Bhai prescribed it. One MP actually tried it \u2014 on the floor of Parliament.", who: 'Rahul Gandhi', type: 'true',
+    prompt: "July 2018. No-confidence motion in the Lok Sabha, the most serious debate of the year. Rahul Gandhi finishes a fiery speech tearing into the Prime Minister. Then, instead of sitting down like a normal person, he…", funny: 1,
     options: [
       'Walking over, hugging a seated Modi, going back to his seat — and winking',
       'Moving a no-confidence motion against himself',
@@ -113,8 +113,8 @@ export const ROASTS = [
     src: [['Scroll', 'https://scroll.in/latest/887392/modi-gains-trust-rahul-confidence-gandhis-embrace-and-wink-make-headlines-across-the-nation']],
   },
   {
-    id: 'biological', cat: 'Netas', who: 'Narendra Modi', type: 'true',
-    prompt: 'In a May 2024 interview, Prime Minister Modi said he had become convinced that…',
+    id: 'biological', cat: "Birth Certificate", twist: "Paperwork, for one very special Indian.", who: 'Narendra Modi', type: 'true',
+    prompt: "Most Indians can't get their name spelt the same way on two government documents. In May 2024, Prime Minister Modi revealed something about his origins that no Aadhaar form has a checkbox for. He said he'd become convinced that…", funny: 1,
     options: [
       'He was not born biologically — God had sent him, and his energy is not biological',
       'He is actually three chaiwalas standing on each other\'s shoulders in a kurta',
@@ -126,8 +126,8 @@ export const ROASTS = [
     src: [['The News Minute', 'https://www.thenewsminute.com/news/pm-modi-invites-ridicule-for-saying-he-is-not-biological-but-sent-by-god']],
   },
   {
-    id: 'modiscience', cat: 'Netas', who: 'Narendra Modi', type: 'false',
-    prompt: 'Modi ka Science Corner. Three of these he really said. Which one was NOT Modi?',
+    id: 'modiscience', cat: "Out of Syllabus", twist: "WhatsApp University's physics department, now with a seat in government.", who: 'Narendra Modi', type: 'false',
+    prompt: "India produces world-class scientists, and also world-class science statements. Three of these were said by Narendra Modi himself. One was said by somebody else entirely. Which one was NOT Modi?",
     options: [
       'The internet and satellites existed in the time of the Mahabharata',
       'A tea-seller made tea using gas from a drain (World Biofuel Day, 2018)',
@@ -139,8 +139,8 @@ export const ROASTS = [
     src: [['PM India (biofuel speech)', 'https://www.pmindia.gov.in/en/news_updates/pms-address-at-the-inauguration-of-world-biofuel-day-2018/'], ['Dawn (cloud radar)', 'https://www.dawn.com/news/1481841'], ['Scroll (Biplab Deb)', 'https://scroll.in/latest/876406/now-tripura-cm-claims-indias-space-programme-proves-internet-existed-in-mahabharata-era']],
   },
   {
-    id: 'kejriwal', cat: 'Netas', who: 'Arvind Kejriwal', type: 'true',
-    prompt: 'Delhi Assembly election, February 2025. What happened to Arvind Kejriwal?',
+    id: 'kejriwal', cat: "Winter Is Coming", twist: "Not Game of Thrones. A muffler.", who: 'Arvind Kejriwal', type: 'true',
+    prompt: "Arvind Kejriwal: anti-corruption crusader, three-time Delhi CM, the only Indian politician whose winter wear has its own fan club. February 2025, Delhi votes. What happened to the man himself?", funny: 1,
     options: [
       'He lost his own New Delhi seat to the BJP\'s Parvesh Verma, by about 4,000 votes',
       'He won by gifting every voter a free muffler',
@@ -152,8 +152,8 @@ export const ROASTS = [
     src: [['Lokmat Times', 'https://www.lokmattimes.com/national/delhi-election-results-2025-arvind-kejriwal-loses-new-delhi-seat-to-bjps-parvesh-verma-a505']],
   },
   {
-    id: 'kangana', cat: 'Netas', who: 'Kangana Ranaut', type: 'false',
-    prompt: 'Kangana Ranaut, actor turned MP. Which one is BAKWAAS?',
+    id: 'kangana', cat: "Queen", twist: "The film. The MP. The airport.", who: 'Kangana Ranaut', type: 'false',
+    prompt: "Kangana Ranaut owns four National Awards, one Lok Sabha seat and zero unspoken opinions. Three of these Kangana facts are real. One was invented by our writers, who now fear for their lives. Which one is bakwaas?",
     options: [
       'She announced a sequel called "Emergency 2: The Slap Strikes Back"',
       'She won the Mandi Lok Sabha seat for the BJP in 2024',
@@ -165,8 +165,8 @@ export const ROASTS = [
     src: [['Scroll (airport)', 'https://scroll.in/latest/1068943/actor-and-bjp-mp-kangana-ranaut-allegedly-slapped-by-cisf-constable-at-chandigarh-airport'], ['Deccan Herald (2014 remark)', 'https://www.deccanherald.com/india/kangana-ranaut-says-1947-was-bheek-and-india-got-real-freedom-in-2014-triggers-outrage-1049609.html']],
   },
   {
-    id: 'vimal', cat: 'Bollywood', who: 'Ajay Devgn, SRK & Akshay', type: 'false',
-    prompt: 'The "Bolo Zubaan Kesari" saga. Three are true. Which one is BAKWAAS?',
+    id: 'vimal', cat: "Clean Chit", twist: "Two stars, one elaichi ad, and only one apology.", who: 'Ajay Devgn, SRK & Akshay', type: 'false',
+    prompt: "Three of Bollywood's biggest heroes once shared a frame — not for a film, but for an \"elaichi\" ad that everybody in India knows is not about elaichi. Three of these facts about the saga are real. Which one is bakwaas?",
     options: [
       'Ajay Devgn apologised publicly and switched to endorsing mouthwash',
       'Ajay Devgn, Shah Rukh Khan and Akshay Kumar all appeared in Vimal Elaichi ads',
@@ -178,8 +178,8 @@ export const ROASTS = [
     src: [['The News Minute', 'https://www.thenewsminute.com/flix/after-backlash-akshay-kumar-apologises-endorsing-pan-masala-brand-163105']],
   },
   {
-    id: 'canada', cat: 'Bollywood', who: 'Akshay Kumar', type: 'true',
-    prompt: 'How did the "Canada Kumar" passport saga finally end?',
+    id: 'canada', cat: "Visa On Arrival", twist: "Bollywood's most patriotic passport story.", who: 'Akshay Kumar', type: 'true',
+    prompt: "For years, the man who has made more patriotic films than the Films Division held a passport with a maple leaf on it, and the internet called him \"Canada Kumar\". How did the saga finally end?", funny: 1,
     options: [
       'On Independence Day 2023 he posted his Indian citizenship certificate: "Dil aur citizenship, dono Hindustani"',
       'Canada sent him back after a 30-day free trial',
@@ -191,8 +191,8 @@ export const ROASTS = [
     src: [['Scroll', 'https://scroll.in/latest/1054359/akshay-kumar-renounces-canadian-citizenship-becomes-indian-national']],
   },
   {
-    id: 'ambani', cat: 'Pop culture', who: 'The Ambani wedding', type: 'false',
-    prompt: 'The Anant Ambani–Radhika Merchant wedding season, 2024. Which one is BAKWAAS?',
+    id: 'ambani', cat: "Budget Wedding", twist: "Ironically.", who: 'The Ambani wedding', type: 'false',
+    prompt: "In 2024 India's richest family threw a wedding so long it needed a season finale. Three of these wedding facts are real. One we made up, out of pure jealousy. Which one?",
     options: [
       'Guests had to clear a JEE-level entrance exam to get a dinner plate',
       'Rihanna performed at the pre-wedding party in Jamnagar',
@@ -204,8 +204,8 @@ export const ROASTS = [
     src: [['Fortune', 'https://fortune.com/2024/07/08/indias-richest-family-justin-bieber-wedding/']],
   },
   {
-    id: 'dolly', cat: 'Pop culture', who: 'Bill Gates', type: 'true',
-    prompt: 'February 2024: Bill Gates posted a viral India video starring…',
+    id: 'dolly', cat: "Windows Update", twist: "Microsoft's co-founder, installing chai.", who: 'Bill Gates', type: 'true',
+    prompt: "February 2024. The man who co-founded Microsoft, one of the richest people on the planet, posts a viral video from India. Who's his co-star?", funny: 1,
     options: [
       'Nagpur\'s Dolly Chaiwala, who later said he had no idea who Gates was',
       'Gates buying a "genuine" Windows CD at Nehru Place',
@@ -217,8 +217,8 @@ export const ROASTS = [
     src: [['Gulf News', 'https://gulfnews.com/world/asia/india/didnt-recognise-who-he-was-viral-tea-vendor-dolly-chaiwala-on-serving-tea-to-bill-gates-1.1709267316072']],
   },
   {
-    id: 'kisscam', cat: 'Pop culture', who: 'Coldplay', type: 'true',
-    prompt: 'Coldplay concert near Boston, July 2025. Who got caught on the kiss cam?',
+    id: 'kisscam', cat: "Fix You", twist: "Coldplay song. Also what HR had to do afterwards.", who: 'Coldplay', type: 'true',
+    prompt: "July 2025, a Coldplay concert near Boston. Sixty thousand people, phones up. The jumbotron kiss cam swings into the crowd and lands on a couple who very much did not want to be on a jumbotron. Who were they?", funny: 3,
     options: [
       'A tech CEO cuddling his own company\'s HR chief — he resigned three days later',
       'Chris Martin\'s accountant, mid-Zoom call',
@@ -230,8 +230,8 @@ export const ROASTS = [
     src: [['ABC7', 'https://abc7.com/post/coldplay-concert-couple-video-astronomer-ceo-andy-byron-resigns-viral-kiss-cam-moment/17199880/']],
   },
   {
-    id: 'musk', cat: 'Duniya', who: 'Elon Musk', type: 'false',
-    prompt: 'Elon Musk\'s greatest hits. Which one is BAKWAAS?',
+    id: 'musk', cat: "Bathroom Fittings", twist: "Not a Jaquar ad. A 44-billion-dollar man.", who: 'Elon Musk', type: 'false',
+    prompt: "The world's richest man has a sense of humour he is extremely proud of, mostly by himself. Three of these Elon moments really happened. One is our bakwaas. Which one?",
     options: [
       'He finally fought Zuckerberg in a cage match in Rome and won by TKO',
       'He walked into Twitter HQ carrying a sink: "let that sink in"',
@@ -243,8 +243,8 @@ export const ROASTS = [
     src: [['Rolling Stone (sink)', 'https://www.rollingstone.com/culture/culture-news/elon-musks-brought-sink-twitter-headquarters-1234619068/'], ['NBC Bay Area (cage fight)', 'https://www.nbcbayarea.com/news/national-international/zuckerberg-dismisses-musk-for-avoiding-cage-fight-its-time-to-move-on/']],
   },
   {
-    id: 'slap', cat: 'Pop culture', who: 'Will Smith', type: 'true',
-    prompt: 'Oscars 2022: Will Smith slapped Chris Rock on stage. His punishment?',
+    id: 'slap', cat: "Hit Movie", twist: "One slap, watched by a hundred million people.", who: 'Will Smith', type: 'true',
+    prompt: "Oscars 2022. Will Smith walks on stage, slaps Chris Rock, walks back to his seat — and wins Best Actor the same night. The Academy took two weeks to decide his punishment. What did he get?", funny: 2,
     options: [
       'Banned from all Academy events for 10 years — but he kept his Oscar',
       'He had to host the next Oscars for free',
@@ -261,3 +261,63 @@ export const ROAST_ASK = {
   true: 'KAUN SA SACH HAI? · Which one actually happened?',
   false: 'KAUN SA BAKWAAS HAI? · Which one is made up?',
 };
+
+// Finale: "Pehchaan Kaun?" — clues get easier one by one; answer early for more points.
+// Every clue is a checked fact (sources below). Options: right answer first.
+export const PEHCHAAN = [
+  {
+    id: 'p-musk', options: ['Elon Musk', 'Mark Zuckerberg', 'Jeff Bezos', 'Mukesh Ambani'],
+    clues: [
+      'I once walked into an office carrying plumbing, purely for a pun.',
+      'I challenged a rival to a cage fight, then needed an MRI instead.',
+      'When he said "time to move on", I called him a chicken.',
+      'I paid $44 billion for a bird and then renamed it a letter.',
+    ],
+    host: 'Forty-four billion dollars and the bird still flew away.',
+    src: [['Rolling Stone', 'https://www.rollingstone.com/culture/culture-news/elon-musks-brought-sink-twitter-headquarters-1234619068/']],
+  },
+  {
+    id: 'p-akshay', options: ['Akshay Kumar', 'Ajay Devgn', 'Shah Rukh Khan', 'Ranveer Singh'],
+    clues: [
+      'For years my passport had a maple leaf on it.',
+      'An old video of me promising something about gutka came back to haunt me.',
+      'I said sorry to my fans and promised the fee would go to a "worthy cause".',
+      'On 15 August 2023 I posted: "Dil aur citizenship, dono Hindustani."',
+    ],
+    host: 'Four films a year, one passport. Finally the right ratio.',
+    src: [['Scroll', 'https://scroll.in/latest/1054359/akshay-kumar-renounces-canadian-citizenship-becomes-indian-national']],
+  },
+  {
+    id: 'p-rahul', options: ['Rahul Gandhi', 'Arvind Kejriwal', 'Akhilesh Yadav', 'Shashi Tharoor'],
+    clues: [
+      'I have been on a very long walk. Thousands of kilometres long.',
+      'In Parliament, I once gave a hug nobody asked for, then winked.',
+      'My party scored 44, then 52, then 99.',
+      'In 2024 I finally became Leader of Opposition.',
+    ],
+    host: 'Ninety-nine not out. In this house we celebrate that.',
+    src: [['Scroll', 'https://scroll.in/latest/1069792/rahul-gandhi-to-be-leader-of-opposition-in-lok-sabha-says-congress']],
+  },
+  {
+    id: 'p-trump', options: ['Donald Trump', 'Elon Musk', 'Boris Johnson', 'Joe Biden'],
+    clues: [
+      'I once sold a holy book for $59.99, shipping extra.',
+      'I worked the fryer at a McDonald\'s for about half an hour.',
+      'I renamed a gulf, and banned reporters who didn\'t use the new name.',
+      'I called the Epstein files a "hoax", then signed the law to release them.',
+    ],
+    host: 'The only man who can rename an ocean and a fast food shift in the same CV.',
+    src: [['Axios', 'https://www.axios.com/2025/02/14/ap-trump-white-house-gulf-of-america']],
+  },
+];
+
+// The host gives out points for no good reason. That is the whole point.
+export const WHIMS = [
+  ['+20', 'for saying it with the confidence of a TV debate anchor'],
+  ['+15', 'for the funniest wrong answer of the night'],
+  ['+10', 'because the host is in a good mood'],
+  ['-10', 'for trying to pitch a startup in the middle of a question'],
+  ['+5', 'for not forwarding anything during the show'],
+  ['-5', 'for saying "actually" one time too many'],
+  ['+10', 'for a guess so bad it became good again'],
+];

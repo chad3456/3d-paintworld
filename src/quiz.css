@@ -188,3 +188,18 @@ a { color: var(--yellow); }
 .opts.long { grid-template-columns: 1fr; }
 .opts.long .opt { font-size: 16px; font-weight: 600; }
 .saboot h3 + ol + h3, .saboot ol + h3 { margin-top: 16px; }
+
+/* Category board */
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+.tile { aspect-ratio: 16 / 9; border-radius: 14px; border: 2px solid var(--yellow); background: linear-gradient(160deg, #2b1a4a, #1b1030); color: var(--yellow); font: 400 clamp(18px, 2.6vw, 28px)/1.1 Anton, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; padding: 10px; transition: transform 0.1s, background 0.15s; }
+.tile:hover:not(:disabled) { transform: translateY(-3px) rotate(-1deg); background: #3a2759; }
+.tile:disabled { opacity: 0.18; border-style: dashed; cursor: default; }
+@media (max-width: 720px) { .board { grid-template-columns: repeat(2, 1fr); } }
+
+/* Finale */
+.wager { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.lower3 .hl .clue { padding: 4px 0; border-bottom: 1px dashed #d9d2e6; animation: clueIn 0.35s ease-out; }
+.lower3 .hl .clue:last-child { border-bottom: 0; }
+@keyframes clueIn { from { opacity: 0; transform: translateX(-12px); } }
+.seat .plus.whim { top: 6px; bottom: auto; padding: 0 6px; border-radius: 6px; background: var(--pink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .lower3 .hl .clue { animation: none; } }

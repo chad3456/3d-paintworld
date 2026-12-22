@@ -70,3 +70,13 @@ A spoiler-heavy morality quiz set in *Avengers: Doomsday* (2026) and classic Doc
   - Film facts follow Wikipedia's plot summary for the film.
   - Comics references are paraphrased storylines: Doom's origin, *Emperor Doom*, *Unthinkable*, *Triumph and Torment*, Kristoff Vernard, *Secret Wars* (2015) and *Infamous Iron Man*.
   - "Doom speaks" lines are original.
+
+## The Archive of Doom (`/doctor-doom/`)
+
+A fan page about Doctor Doom that shares the Doomsday Trials' look and 3D rune scene:
+- a dossier;
+- a filterable timeline of 29 key moments from 1962 to *Avengers: Doomsday*;
+- a quote wall of comics, film and creator quotes, filterable, with a random-quote button;
+- the changing story of the mask, his powers, Latveria, and his legacy.
+
+Content lives in `src/archive/data.js`. Facts follow Wikipedia's *Doctor Doom* article. Quotes are brief excerpts credited to their issues and films, taken from that article and from Wikiquote.

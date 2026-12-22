@@ -4,7 +4,7 @@ import { startScene } from '../doom/scene.js';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fx = startScene($('#bg'));
-const QK = { all: 'All', comics: 'Comics', film: 'Film', creators: 'Creators' };
+const QK = { all: 'All', comics: 'Comics', film: 'Film', anim: 'Animation & games', creators: 'Creators' };
 
 $('#archive').innerHTML = `
   <section class="hero">
@@ -75,7 +75,7 @@ $('#archive').innerHTML = `
     <div class="row center"><a class="btn" href="/doomsday/">Take the Doomsday Trials ▸</a></div>
   </section>
 
-  <footer class="foot">A fan-made archive, not affiliated with Marvel or Disney, and using no official artwork. Facts follow Wikipedia's <a href="https://en.wikipedia.org/wiki/Doctor_Doom" target="_blank" rel="noopener">Doctor Doom</a> article. Quotes are brief excerpts credited to their issues and films, sourced from that article and from Wikiquote's <a href="https://en.wikiquote.org/wiki/Doctor_Doom" target="_blank" rel="noopener">Doctor Doom</a>, <a href="https://en.wikiquote.org/wiki/Fantastic_Four_(2005_film)" target="_blank" rel="noopener">Fantastic Four (2005)</a> and <a href="https://en.wikiquote.org/wiki/Avengers:_Doomsday" target="_blank" rel="noopener">Avengers: Doomsday</a> pages.</footer>
+  <footer class="foot">A fan-made archive, not affiliated with Marvel or Disney, and using no official artwork. Facts follow Wikipedia's <a href="https://en.wikipedia.org/wiki/Doctor_Doom" target="_blank" rel="noopener">Doctor Doom</a> article. Quotes are brief excerpts credited to their sources, taken from that article and from Wikiquote: <a href="https://en.wikiquote.org/wiki/Doctor_Doom" target="_blank" rel="noopener">Doctor Doom</a>, <a href="https://en.wikiquote.org/wiki/Fantastic_Four_(2005_film)" target="_blank" rel="noopener">Fantastic Four (2005)</a>, <a href="https://en.wikiquote.org/wiki/Fantastic_Four:_Rise_of_the_Silver_Surfer" target="_blank" rel="noopener">Rise of the Silver Surfer</a>, <a href="https://en.wikiquote.org/wiki/Fantastic_Four_(2015_film)" target="_blank" rel="noopener">Fantastic Four (2015)</a>, <a href="https://en.wikiquote.org/wiki/Avengers:_Doomsday" target="_blank" rel="noopener">Avengers: Doomsday</a>, <a href="https://en.wikiquote.org/wiki/Fantastic_Four_(1994_TV_series)" target="_blank" rel="noopener">Fantastic Four (1994 TV)</a>, <a href="https://en.wikiquote.org/wiki/The_Avengers:_Earth's_Mightiest_Heroes" target="_blank" rel="noopener">Earth's Mightiest Heroes</a>, <a href="https://en.wikiquote.org/wiki/Marvel:_Ultimate_Alliance" target="_blank" rel="noopener">Marvel: Ultimate Alliance</a>.</footer>
 `;
 
 // Timeline with era filter.
@@ -108,7 +108,7 @@ $('#rnd').addEventListener('click', () => {
 });
 
 // Rotating hero quote (Doom's own lines only).
-const own = QUOTES.filter((q) => q.k !== 'creators' && /Doom/.test(q.who));
+const own = QUOTES.filter((q) => q.k !== 'creators' && /Doom/.test(q.who) && !/Werner/.test(q.who) && q.q.length < 140);
 let qi = 0;
 function heroQuote() {
   const q = own[qi++ % own.length];

@@ -87,3 +87,5 @@ a.btn { text-decoration: none; display: inline-block; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal, .moment { opacity: 1 !important; transform: none !important; } .hero-q { opacity: 1; } }
 @media (max-width: 760px) { .nav .cta .long { display: none; } .top .brand { font-size: 12px; letter-spacing: 0.14em; } }
+.qcard.anim { background: linear-gradient(160deg, rgba(139,149,143,0.14), rgba(4,10,7,0.9)); border-color: rgba(139,149,143,0.35); }
+.qcard.anim figcaption b { color: #cfd8d3; }

@@ -1,7 +1,8 @@
 // Content for "The Archive of Doom", a fan page about Doctor Doom.
 // Sources: Wikipedia's "Doctor Doom" article (publication history, characterization, themes,
-// reception) and Wikiquote's "Doctor Doom", "Fantastic Four (2005 film)" and
-// "Avengers: Doomsday" pages. Quotes are brief excerpts, credited to the issue or film.
+// reception) and Wikiquote's pages for Doctor Doom, the Fantastic Four films (2005, 2007, 2015),
+// Avengers: Doomsday, Fantastic Four (1994 TV series), The Avengers: Earth's Mightiest Heroes
+// and Marvel: Ultimate Alliance. Quotes are brief excerpts, credited to the issue or film.
 
 export const DOSSIER = [
   ['Name', 'Victor von Doom'],
@@ -55,7 +56,7 @@ export const MOMENTS = [
   { y: '2026', era: 'screen', t: 'Avengers: Doomsday', w: 'Russo brothers', d: 'Grieving his wife and son, Doom tears out Loki\'s World Heart, collapses the multiverse, kills Thor, sacrifices Steve Rogers\' son James and rebuilds reality as God Emperor of Battleworld. He returns in Avengers: Secret Wars (2027).' },
 ];
 
-// k: comics | film | creators
+// k: comics | film | anim (animation & games) | creators
 export const QUOTES = [
   { k: 'comics', q: 'Many demons rule Victor von Doom, but not those of pettiness or fear!', who: 'Doctor Doom', src: 'Fantastic Four #116 (1971)' },
   { k: 'comics', q: 'Doom approaches!', who: 'Doctor Doom', src: 'Fantastic Four #116 (1971)' },
@@ -70,6 +71,24 @@ export const QUOTES = [
   { k: 'film', q: 'God, mutant, or man, you will never be ready for what is to come.', who: 'Doctor Doom', src: 'Avengers: Doomsday (2026)' },
   { k: 'film', q: 'Do you think we were given the powers of gods just so we could reject them?', who: 'Victor von Doom (Julian McMahon)', src: 'Fantastic Four (2005)' },
   { k: 'film', q: 'Susan… you\'re fired!', who: 'Victor von Doom (Julian McMahon)', src: 'Fantastic Four (2005)' },
+  { k: 'film', q: 'Susan, every man dreams he\'ll meet a woman he can give the world to. In my case, it\'s not just a metaphor.', who: 'Victor von Doom (Julian McMahon), proposing to Sue Storm', src: 'Fantastic Four (2005)' },
+  { k: 'film', q: 'What\'s the matter? Afraid of ghosts?', who: 'Victor von Doom (Julian McMahon), returning from the dead', src: 'Fantastic Four: Rise of the Silver Surfer (2007)' },
+  { k: 'film', q: 'Now let\'s be clear about this, shall we? I hate you. All of you. But the world\'s at stake, and we need to work together to survive.', who: 'Victor von Doom (Julian McMahon), to the Fantastic Four', src: 'Fantastic Four: Rise of the Silver Surfer (2007)' },
+  { k: 'film', q: 'If this world must die so that mine may live, so be it.', who: 'Victor von Doom (Toby Kebbell)', src: 'Fantastic Four (2015)' },
+  { k: 'film', q: 'The earth is dying. Humanity had its chance.', who: 'Victor von Doom (Toby Kebbell)', src: 'Fantastic Four (2015)' },
+  { k: 'film', q: 'The kind men like you must never possess.', who: 'Victor von Doom (Toby Kebbell), asked what kind of power he gained', src: 'Fantastic Four (2015)' },
+  { k: 'film', q: 'I have always been alone.', who: 'Victor von Doom (Toby Kebbell), to Franklin Storm', src: 'Fantastic Four (2015)' },
+  { k: 'anim', q: 'You have a great destiny to fulfill, Victor. You must survive… and triumph!', who: 'Werner von Doom, his father\'s last words', src: 'Fantastic Four (1994 animated series), "The Mask of Doom"' },
+  { k: 'anim', q: 'Doctor Doom does not fail.', who: 'Doctor Doom, destroying a robot that reported failure', src: 'Fantastic Four (1994 animated series)' },
+  { k: 'anim', q: 'Sometimes expediency outweighs originality.', who: 'Doctor Doom, apologising for the "damsel in distress" cliché after kidnapping Sue', src: 'Fantastic Four (1994 animated series)' },
+  { k: 'anim', q: 'A toast, Boris: to Reed Richards and the Fantastic Four, who have of late passed on to the undiscovered country. Bereft of their interference, I\'m free to bring much-needed peace and order to a world gone mad.', who: 'Doctor Doom', src: 'Fantastic Four (1994 animated series)' },
+  { k: 'anim', q: 'Reed Richards, dead of a virus. How common.', who: 'Doctor Doom, to Bruce Banner', src: 'Fantastic Four (1994 animated series)' },
+  { k: 'anim', q: 'You primrose popinjay!', who: 'Doctor Doom, to Daredevil', src: 'Fantastic Four (1994 animated series)' },
+  { k: 'anim', q: 'Doom does not surrender.', who: 'Doctor Doom, to Iron Man', src: 'The Avengers: Earth\'s Mightiest Heroes, "The Private War of Doom"' },
+  { k: 'anim', q: 'What use is the perfect universe without Victor von Doom to reign over it?', who: 'Doctor Doom, arguing with his own future self', src: 'Marvel: Ultimate Alliance (2006 game)' },
+  { k: 'anim', q: 'I have little time for your petty threats, Colonel. Surrender your ship now, or I shall destroy it.', who: 'Doctor Doom, to Nick Fury', src: 'Marvel: Ultimate Alliance (2006 game)' },
+  { k: 'anim', q: 'How often have we all had victory firmly in our grasp only to have it snatched away by the heroes?', who: 'Doctor Doom, to the Masters of Evil', src: 'Marvel: Ultimate Alliance (2006 game)' },
+  { k: 'anim', q: 'I now control the absolute power of the mightiest god of Asgard. The universe is mine for the taking.', who: 'Doctor Doom, after stealing Odin\'s power', src: 'Marvel: Ultimate Alliance (2006 game)' },
   { k: 'creators', q: '"Doctor Doom": eloquent in its simplicity, magnificent in its implied menace.', who: 'Stan Lee, on choosing the name', src: 'via Wikipedia' },
   { k: 'creators', q: 'Dr. Doom was the classic conception of Death… Death is something without mercy and human flesh contains that element of mercy. Therefore, I had to erase it, and I did it with a mask.', who: 'Jack Kirby', src: '1987 interview' },
   { k: 'creators', q: 'He gets a cut on his chin! … That scar grows so large that it affects his entire brain. It\'s an inferiority complex.', who: 'Jack Kirby', src: '1992 interview' },

@@ -54,13 +54,19 @@ To add a roast, add an entry to `ROASTS` in `src/roasts.js` with a pun `cat`, a 
 
 ## The Doomsday Trials (`/doomsday/`)
 
-A spoiler-heavy morality quiz set in *Avengers: Doomsday* (2026). Fan-made, with no official art; the 3D ruined courtyard, rune circles and sigils are drawn in code (`src/doom/scene.js`, three.js).
+A spoiler-heavy morality quiz set in *Avengers: Doomsday* (2026) and classic Doctor Doom comics. Fan-made, with no official art; the 3D ruined courtyard, rune circles and sigils are drawn in code (`src/doom/scene.js`, three.js).
 
-- **Three trials** (`src/doom/data.js` → `QUIZZES`): *The Incursion*, *The Throne of Latveria* and *The World Heart*. Each has 7 **Creed** statements (what you say) and 7 **Trial** scenes from the film (what you do), for 42 questions in total.
-- Every trial scene is paired with a creed on the same axis (`pair`). The quiz flags "creed broken / bent / kept" right away and adds up a hypocrisy index at the end.
-- **Six axes** (`AXES`): Order vs Freedom, Ends vs Principle, Loyalty vs Equal compassion, Retribution vs Mercy, Faith vs Reason, Self-sacrifice vs Self-preservation. Each option has a stance `s` (−2…+2) and optional side effects `v`.
+- **The question bank:** 28 pairs, 56 questions, in seven acts (`src/doom/data.js` → `ACTS`): Democracy, Free Will, Loneliness, Power & Pride, Faith, Grief & Vengeance, Sacrifice.
+  - Each pair is an **oath**, a belief you rate from strongly agree to strongly disagree.
+  - Each oath is followed by a **trial**, a dilemma from the film or the comics that tests that exact belief.
+  - After every trial the page reveals whether you kept, bent or broke your oath, a "Doom speaks" retort, and the source moment.
+- **Two formats** (`FORMATS`): 28 questions (the first two pairs of each act) or 56 (all of them). Answers carry over from the 28 into the 56.
+- **Eight axes** (`AXES`): Iron Hand vs Liberty, Ends vs Principle, My own vs All lives equal, Retribution vs Mercy, Faith vs Doubt, Self-sacrifice vs Self-preservation, Pride vs Humility, Solitude vs Belonging.
 - **The result screen** shows:
-  - the closest of 12 characters (`CHARACTERS`) and an ideology archetype (`ARCHETYPES`);
-  - a radar chart of say vs do and a constellation web;
-  - the closest historical thinkers (`FIGURES`, no living people).
-- Plot facts in each scene's `film` field follow Wikipedia's plot summary for the film.
+  - the closest of 12 film characters and an ideology archetype;
+  - a radar chart of oath vs deed, plus a hypocrisy index and every oath you broke;
+  - a constellation web and the closest historical figures (no living people).
+- **Sources:**
+  - Film facts follow Wikipedia's plot summary for the film.
+  - Comics references are paraphrased storylines: Doom's origin, *Emperor Doom*, *Unthinkable*, *Triumph and Torment*, Kristoff Vernard, *Secret Wars* (2015) and *Infamous Iron Man*.
+  - "Doom speaks" lines are original.

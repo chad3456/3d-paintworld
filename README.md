@@ -51,3 +51,16 @@ To add a roast, add an entry to `ROASTS` in `src/roasts.js` with a pun `cat`, a 
 `archive/` holds earlier projects that are kept for future use but are not built or deployed:
 
 - `archive/hex-map/`: the 3D Civ-style hex maps of India and the US, including the Economic Survey 2025-26 state statistics lens. See its README to run it.
+
+## The Doomsday Trials (`/doomsday/`)
+
+A spoiler-heavy morality quiz set in *Avengers: Doomsday* (2026). Fan-made, with no official art; the 3D ruined courtyard, rune circles and sigils are drawn in code (`src/doom/scene.js`, three.js).
+
+- **Three trials** (`src/doom/data.js` → `QUIZZES`): *The Incursion*, *The Throne of Latveria* and *The World Heart*. Each has 7 **Creed** statements (what you say) and 7 **Trial** scenes from the film (what you do), for 42 questions in total.
+- Every trial scene is paired with a creed on the same axis (`pair`). The quiz flags "creed broken / bent / kept" right away and adds up a hypocrisy index at the end.
+- **Six axes** (`AXES`): Order vs Freedom, Ends vs Principle, Loyalty vs Equal compassion, Retribution vs Mercy, Faith vs Reason, Self-sacrifice vs Self-preservation. Each option has a stance `s` (−2…+2) and optional side effects `v`.
+- **The result screen** shows:
+  - the closest of 12 characters (`CHARACTERS`) and an ideology archetype (`ARCHETYPES`);
+  - a radar chart of say vs do and a constellation web;
+  - the closest historical thinkers (`FIGURES`, no living people).
+- Plot facts in each scene's `film` field follow Wikipedia's plot summary for the film.
